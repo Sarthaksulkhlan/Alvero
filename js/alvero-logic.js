@@ -232,7 +232,12 @@ export const PORTFOLIO_ITEMS = [
     metric: '462K Views',
     accent: '#e3768c',
     monogram: '462K',
-    image: 'assets/portfolio-3.webp'
+    image: 'assets/portfolio-3.webp',
+    caseStudy: {
+      objective: 'Earn organic attention for a hospitality and lifestyle story.',
+      strategy: 'Pair a conversational opening hook with warm, atmospheric pacing.',
+      creative: 'Creator-led short-form reel with an intimate, lifestyle-first frame.'
+    }
   },
   {
     id: 'reel-226k',
@@ -246,7 +251,12 @@ export const PORTFOLIO_ITEMS = [
     metric: '226K Views',
     accent: '#ee9b61',
     monogram: '226K',
-    image: 'assets/portfolio-2.webp'
+    image: 'assets/portfolio-2.webp',
+    caseStudy: {
+      objective: 'Increase organic discovery for a boutique stay.',
+      strategy: 'Use warm editorial framing and UGC direction to make the destination feel personal.',
+      creative: 'On-location creator reel spotlighting the stay and its setting.'
+    }
   },
   {
     id: 'reel-125k',
@@ -260,7 +270,12 @@ export const PORTFOLIO_ITEMS = [
     metric: '125K Views',
     accent: '#d4a36a',
     monogram: '125K',
-    image: 'assets/portfolio-4.webp'
+    image: 'assets/portfolio-4.webp',
+    caseStudy: {
+      objective: 'Capture attention around a mobility and lifestyle experience.',
+      strategy: 'Build a kinetic outdoor story around movement and everyday utility.',
+      creative: 'Creator collaboration with short-form, on-location vehicle visuals.'
+    }
   },
   {
     id: 'reel-104k',
@@ -274,7 +289,12 @@ export const PORTFOLIO_ITEMS = [
     metric: '104K Views',
     accent: '#d96f86',
     monogram: '104K',
-    image: 'assets/portfolio-1.webp'
+    image: 'assets/portfolio-1.webp',
+    caseStudy: {
+      objective: 'Hold attention through a direct-to-camera narrative hook.',
+      strategy: 'Lead with a clear spoken hook and shape the reel for social distribution.',
+      creative: 'UGC-style, direct-to-camera reel with an editorial opening line.'
+    }
   },
   {
     id: 'partner-mark-slot',
