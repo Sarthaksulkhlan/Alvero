@@ -1244,6 +1244,9 @@
       position: relative;
       z-index: 3;
       width: 100%;
+      max-height: 100%;
+      overflow-y: auto;
+      scrollbar-width: thin;
       padding: 20px 22px;
       opacity: 0;
       transform: translateY(12px);
@@ -1319,6 +1322,16 @@
       margin-bottom: 14px;
       max-width: 460px;
     }
+
+    .portfolio-case-study { margin:10px 0 12px; }
+    .portfolio-case-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 14px; }
+    .portfolio-case-point { padding-top:6px; border-top:1px solid rgba(255,255,255,.11); }
+    .portfolio-case-point > span { color:var(--gold); font:500 8px 'DM Mono',monospace; letter-spacing:.1em; text-transform:uppercase; }
+    .portfolio-case-point p { margin:4px 0 0; color:rgba(255,255,255,.83); font-size:10px; line-height:1.4; }
+    .portfolio-case-point.is-result p { color:var(--champagne); font-size:14px; font-weight:600; letter-spacing:-.02em; }
+    .portfolio-case-source { margin:8px 0 0; color:rgba(255,255,255,.42); font-size:8px; line-height:1.4; }
+    .portfolio-panel-content::-webkit-scrollbar { width:3px; }
+    .portfolio-panel-content::-webkit-scrollbar-thumb { background:rgba(236,192,138,.36); border-radius:4px; }
 
     .portfolio-services-list {
       display: flex;
