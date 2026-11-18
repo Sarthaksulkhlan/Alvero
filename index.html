@@ -1550,13 +1550,11 @@
       gap: 14px;
     }
 
-    .studio-credit { margin-top: 3px; color: var(--text-muted); font: 500 9px/1.4 'DM Sans',sans-serif; letter-spacing:.13em; text-transform:uppercase; }
-    .studio-credit strong { color:rgba(247,230,207,.78); font-weight:500; }
-    #slide-6 { max-height:calc(100vh - 150px); overflow-y:auto; scrollbar-width:thin; scrollbar-color:rgba(236,192,138,.3) transparent; }
+    #slide-6 { top:112px; bottom:7%; max-height:none; overflow-y:auto; scrollbar-width:thin; scrollbar-color:rgba(236,192,138,.3) transparent; }
     .studio-ending { margin-top:14px; }
     .newsletter-signup { display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,.95fr); align-items:center; gap:22px; padding:18px 20px; border:1px solid rgba(236,192,138,.2); border-radius:12px; background:linear-gradient(110deg,rgba(247,230,207,.055),rgba(255,255,255,.018)); }
     .newsletter-kicker { margin:0 0 5px; color:var(--gold); font:500 9px/1.2 'DM Mono',monospace; letter-spacing:.16em; text-transform:uppercase; }
-    .newsletter-title { margin:0; color:var(--text-primary); font-size:18px; font-weight:500; letter-spacing:-.03em; }
+    .newsletter-title { margin:0; color:var(--text-primary); font-size:clamp(18px,2vw,23px); font-weight:500; letter-spacing:.04em; }
     .newsletter-copy { margin:5px 0 0; color:var(--text-muted); font-size:11px; line-height:1.5; }
     .newsletter-form { display:flex; gap:8px; }
     .newsletter-input { min-width:0; flex:1; height:42px; padding:0 13px; border:1px solid rgba(255,255,255,.16); border-radius:7px; outline:none; background:rgba(4,4,6,.62); color:var(--text-primary); font:400 12px 'DM Sans',sans-serif; }
@@ -1564,10 +1562,10 @@
     .newsletter-submit { height:42px; padding:0 14px; border:1px solid rgba(236,192,138,.42); border-radius:7px; background:rgba(236,192,138,.12); color:var(--champagne); font:500 10px 'DM Sans',sans-serif; letter-spacing:.05em; cursor:pointer; transition:background .2s ease,border-color .2s ease; }
     .newsletter-submit:hover { background:rgba(236,192,138,.2); border-color:rgba(236,192,138,.7); }
     .newsletter-status { min-height:1em; margin:7px 0 0; color:var(--text-muted); font-size:10px; }
-    .studio-legal-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 3px 2px; color:rgba(255,255,255,.38); font:500 8px 'DM Mono',monospace; letter-spacing:.12em; text-transform:uppercase; }
-    .license-trigger { padding:6px 9px; border:1px solid rgba(236,192,138,.2); border-radius:4px; background:rgba(255,255,255,.025); color:rgba(247,230,207,.7); font:500 8px 'DM Mono',monospace; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; transition:background .2s ease,border-color .2s ease,color .2s ease; }
-    .license-trigger:hover, .license-trigger:focus-visible { border-color:rgba(236,192,138,.55); background:rgba(236,192,138,.08); color:var(--champagne); outline:none; }
-    .license-dialog { width:min(420px,calc(100% - 32px)); padding:0; border:1px solid rgba(236,192,138,.28); border-radius:14px; background:#111016; color:var(--text-primary); box-shadow:0 24px 90px rgba(0,0,0,.58); }
+    .studio-legal-footer { display:flex; align-items:center; justify-content:center; gap:12px; padding:15px 3px 4px; color:rgba(255,255,255,.38); font:500 8px 'DM Mono',monospace; letter-spacing:.12em; text-transform:uppercase; }
+    .license-trigger { padding:10px 16px; border:1px solid rgba(236,192,138,.34); border-radius:999px; background:linear-gradient(120deg,rgba(236,192,138,.11),rgba(255,255,255,.035)); color:rgba(247,230,207,.84); font:500 9px 'DM Mono',monospace; letter-spacing:.11em; text-transform:uppercase; cursor:pointer; box-shadow:inset 0 1px rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.18); transition:background .25s ease,border-color .25s ease,color .25s ease,transform .25s ease; }
+    .license-trigger:hover, .license-trigger:focus-visible { border-color:rgba(236,192,138,.7); background:linear-gradient(120deg,rgba(236,192,138,.2),rgba(255,255,255,.055)); color:#fff6e8; transform:translateY(-1px); outline:none; }
+    .license-dialog { width:min(340px,calc(100% - 32px)); max-height:80dvh; overflow:auto; padding:0; border:1px solid rgba(236,192,138,.34); border-radius:14px; background:#111016; color:var(--text-primary); box-shadow:0 24px 90px rgba(0,0,0,.58); }
     .license-dialog::backdrop { background:rgba(0,0,0,.68); backdrop-filter:blur(7px); }
     .license-dialog-inner { padding:24px; }
     .license-dialog-kicker { margin:0 0 12px; color:var(--gold); font:500 9px 'DM Mono',monospace; letter-spacing:.17em; text-transform:uppercase; }
@@ -1748,6 +1746,8 @@
         max-width: none;
         bottom: 68px;
       }
+
+      #slide-6 { top:78px; bottom:68px; max-height:none; }
 
       .slide-title {
         font-size: clamp(38px, 10.5vw, 56px);
@@ -2069,6 +2069,7 @@
     @keyframes flow-message { from { transform:translate3d(-12px,-18px,0); opacity:.25; } to { transform:translate3d(20px,16px,0); opacity:.9; } }
     .flow-sparks { position:absolute; inset:0; z-index:1; pointer-events:none; }
     .flow-spark { position:absolute; display:grid; place-items:center; width:40px; height:40px; border:1px solid rgba(195,255,219,.12); border-radius:50%; background:rgba(4,35,19,.16); color:rgba(222,255,233,.78); font-size:17px; opacity:.28; filter:saturate(.7); box-shadow:0 0 28px rgba(71,255,146,.08); animation:flow-spark-float 7s ease-in-out infinite alternate; }
+    .flow-spark svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; }
     .flow-spark.s1 { top:36%; left:19%; animation-delay:-2s; }.flow-spark.s2 { top:63%; right:20%; animation-delay:-5s; }.flow-spark.s3 { top:22%; right:27%; animation-delay:-3s; }
     @keyframes flow-spark-float { from { transform:translate3d(0,-6px,0) rotate(-5deg); } to { transform:translate3d(0,8px,0) rotate(5deg); } }
     .experience-portal::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 45%, transparent 20%, rgba(0,0,0,.17) 100%); z-index: 1; }
@@ -2102,7 +2103,8 @@
     @keyframes flow-rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
     @media (max-width: 760px) { .flow-nav { top:12px; left:16px; right:16px; height:48px; }.flow-brand { left:18px; font-size:15px; }.flow-brand-mark { width:16px; height:16px; font-size:12px; }.flow-links { display:none; }.flow-talk { height:40px; right:4px; padding-left:18px; gap:12px; font-size:14px; }.flow-talk i { width:34px; height:34px; font-size:16px; }.flow-hero { width:calc(100% - 32px); }.flow-title { font-size:clamp(43px, 13vw, 70px); }.flow-subline { font-size:9px; letter-spacing:.16em; }.flow-scroll-hint { bottom:56px; }.flow-credit { right:16px; bottom:21px; font-size:8px; }.flow-spark.s1 { left:8%; top:31%; }.flow-spark.s2 { right:8%; top:66%; }.flow-spark.s3 { top:20%; right:12%; } }
     @media (max-width: 900px) { .newsletter-signup { grid-template-columns:1fr; gap:14px; padding:16px; }.newsletter-form { width:100%; } }
-    @media (max-width: 430px) { .newsletter-form { flex-direction:column; }.newsletter-submit { width:100%; }.studio-legal-footer { align-items:flex-start; flex-direction:column; } }
+    @media (max-width: 430px) { .newsletter-form { flex-direction:column; }.newsletter-submit { width:100%; }.studio-legal-footer { align-items:center; flex-direction:row; justify-content:center; }.license-trigger { max-width:100%; font-size:8px; } }
+    @media (max-width: 375px) { .portfolio-case-grid { grid-template-columns:1fr; } }
     @media (prefers-reduced-motion: reduce) { .experience-portal.is-ready [data-flow-rise] { animation:none; } }
     @media (prefers-reduced-motion: reduce) { .chapter-counter.is-transitioning .chapter-counter-rule { animation-duration:.01ms; } .flow-links a, .flow-links a::after, .flow-talk, .flow-talk i, .impact-digit-reel { transition-duration:.01ms; } .flow-spark { animation:none; } }
 </style>
@@ -2419,15 +2421,14 @@
               <span class="copy-label">Copy Email</span>
             </button>
           </div>
-          <p class="studio-credit">Built by <strong>Sarthak Sulkhlan</strong></p>
         </div>
       </div>
 
       <div class="studio-ending">
         <section class="newsletter-signup" aria-labelledby="newsletter-title">
           <div>
-            <p class="newsletter-kicker">The Alvero dispatch</p>
-            <h3 class="newsletter-title" id="newsletter-title">Good ideas, delivered occasionally.</h3>
+            <p class="newsletter-kicker">Studio notes · occasionally</p>
+            <h3 class="newsletter-title" id="newsletter-title">JOIN OUR NEWSLETTER</h3>
             <p class="newsletter-copy">A considered note on brand, culture, and growth. No noise.</p>
           </div>
           <div>
@@ -2439,8 +2440,7 @@
           </div>
         </section>
         <footer class="studio-legal-footer">
-          <span>© 2026 Alvero Marketing</span>
-          <button class="license-trigger" type="button" data-open-license>License &amp; credits ↗</button>
+          <button class="license-trigger" type="button" data-open-license>© Alvero Marketing 2026 · License &amp; credits ↗</button>
         </footer>
       </div>
     </section>
@@ -2486,10 +2486,14 @@
       <svg viewBox="0 0 1440 900" preserveAspectRatio="none"><defs><linearGradient id="flow-thread-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0aff7f" stop-opacity="0"/><stop offset=".32" stop-color="#aef0c0"/><stop offset=".62" stop-color="#34e89a"/><stop offset="1" stop-color="#0aff7f" stop-opacity="0"/></linearGradient></defs><path class="flow-thread thick" d="M160,-80 C150,190 460,116 420,360 S720,608 650,960"/><path class="flow-thread" d="M330,-100 C250,180 680,150 570,430 S900,680 840,970"/><path class="flow-thread" d="M760,-80 C880,140 590,310 830,500 S1000,720 1140,980"/><path class="flow-thread thick" d="M1040,-100 C930,210 1260,240 1080,480 S1270,690 1320,950"/><path class="flow-thread" d="M1300,-90 C1160,170 1380,340 1210,530 S1390,710 1290,940"/></svg>
       <span class="flow-message box m1">ATTENTION / EARNED</span><span class="flow-message m2">POSITIONING → SIGNAL</span><span class="flow-message m3">IDEAS INTO IMPACT</span><span class="flow-message box m4">BRANDS / IN MOTION</span>
     </div>
-    <div class="flow-sparks" aria-hidden="true"><span class="flow-spark s1">✨</span><span class="flow-spark s2">🎯</span><span class="flow-spark s3">📈</span></div>
+    <div class="flow-sparks" aria-hidden="true">
+      <span class="flow-spark s1"><svg viewBox="0 0 24 24"><path d="m12 2 1.8 7L21 11l-7.2 2L12 20l-1.8-7L3 11l7.2-2L12 2Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg></span>
+      <span class="flow-spark s2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/><path d="M12 2v3M22 12h-3"/></svg></span>
+      <span class="flow-spark s3"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="M7 15l4-4 3 2 6-7"/><path d="M16 6h4v4"/></svg></span>
+    </div>
     <header class="flow-nav" data-flow-rise>
       <a class="flow-brand" href="/" data-close-experience aria-label="Return to Alvero homepage"><span class="flow-brand-mark">A</span> ALVERO</a>
-      <nav class="flow-links" aria-label="Portal navigation"><a href="/">Pages</a><a href="#slide-2" data-portal-section="slide-2">About</a><a href="#slide-3" data-portal-section="slide-3">Services</a><a href="#slide-4" data-portal-section="slide-4">Work</a><a href="#slide-5" data-portal-section="slide-5">Pricing</a></nav>
+      <nav class="flow-links" aria-label="Portal navigation"><a href="/">Pages</a><a href="#slide-2" data-portal-section="slide-2">About</a><a href="#slide-3" data-portal-section="slide-3">Services</a><a href="#slide-4" data-portal-section="slide-4">Work</a><a href="#slide-5" data-portal-section="slide-5">Impact</a></nav>
       <a class="flow-talk" href="mailto:alvero.inn@gmail.com">Let’s Talk <i>→</i></a>
     </header>
     <div class="flow-hero"><p class="flow-eyebrow" data-flow-rise>ALVERO — THE MARKETING AGENCY</p><h1 class="flow-title" data-flow-rise>Make your brand <em>impossible to ignore.</em></h1><p class="flow-subline" data-flow-rise>STRATEGY · IDENTITY · MOTION</p></div>
