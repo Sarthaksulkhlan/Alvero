@@ -68,7 +68,7 @@ export const SERVICES = [
     id: 'social-media',
     number: '01',
     title: 'Social Media Management',
-    summary: 'End-to-end channel stewardship, editorial calendars, community resonance, and consistent brand voice.',
+    summary: 'Editorial calendars, channel stewardship and community care—one consistent brand voice.',
     tag: 'Always-On Channels',
     icon: 'orbit'
   },
@@ -76,7 +76,7 @@ export const SERVICES = [
     id: 'content-strategy',
     number: '02',
     title: 'Content Strategy',
-    summary: 'Audience-first narrative pillars built from your numbers, positioning, and category white space.',
+    summary: 'Positioning-led content pillars that connect audience insight to commercial goals.',
     tag: 'Narrative Architecture',
     icon: 'compass'
   },
@@ -84,7 +84,7 @@ export const SERVICES = [
     id: 'reels-shortform',
     number: '03',
     title: 'Reels & Short-form Content',
-    summary: 'High-retention vertical storytelling engineered for organic discovery, watch time, and cultural momentum.',
+    summary: 'Short-form stories built for retention, discovery and organic reach.',
     tag: 'Vertical Cinema',
     icon: 'play'
   },
@@ -92,7 +92,7 @@ export const SERVICES = [
     id: 'branding',
     number: '04',
     title: 'Branding & Web Design',
-    summary: 'Distinctive visual identities, art direction, and conversion-focused digital storefronts that linger.',
+    summary: 'Distinctive identities and conversion-minded digital experiences.',
     tag: 'Identity Systems',
     icon: 'spark'
   },
@@ -100,7 +100,7 @@ export const SERVICES = [
     id: 'ugc-campaigns',
     number: '05',
     title: 'UGC Campaigns',
-    summary: 'Native creator-style stories that build authentic social proof and disarm scroll fatigue.',
+    summary: 'Creator-led proof that feels native, earns trust and cuts through fatigue.',
     tag: 'Creator Proof',
     icon: 'frame'
   },
@@ -108,7 +108,7 @@ export const SERVICES = [
     id: 'influencer-marketing',
     number: '06',
     title: 'Influencer Marketing',
-    summary: 'Curated talent matchmaking, creative briefing, and seeded collaborations anchored to real ROI.',
+    summary: 'Thoughtful creator matching, clear briefs and accountable partnerships.',
     tag: 'Creator Partnerships',
     icon: 'network'
   },
@@ -116,7 +116,7 @@ export const SERVICES = [
     id: 'performance-marketing',
     number: '07',
     title: 'Performance Marketing',
-    summary: 'Full-funnel Meta & Google ad campaigns uniting thumb-stopping creative with disciplined lead acquisition.',
+    summary: 'Full-funnel Meta and Google campaigns focused on qualified demand.',
     tag: 'Meta & Google Ads',
     icon: 'pulse'
   }
