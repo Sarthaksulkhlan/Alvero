@@ -28,7 +28,7 @@
     }
 
     function draw(now) {
-        if (disposed || motion.matches || document.documentElement.dataset.motion === 'paused' || document.hidden) { stop(); return; }
+        if (disposed || motion.matches || document.hidden) { stop(); return; }
         if (origin === null) origin = now;
         const elapsed = (now - origin) % cycle;
         // Limit the small filtered surface to 30 fps; the scroll scene stays independent.
@@ -56,7 +56,7 @@
 
     function start() {
         stop();
-        if (!disposed && !motion.matches && document.documentElement.dataset.motion !== 'paused' && !document.hidden && image.complete && image.naturalWidth
+        if (!disposed && !motion.matches && !document.hidden && image.complete && image.naturalWidth
             && typeof SVGFEDisplacementMapElement !== 'undefined') {
             lastPaint = 0;
             frame = requestAnimationFrame(draw);
@@ -68,12 +68,10 @@
         image.removeEventListener('load', start);
         motion.removeEventListener('change', start);
         document.removeEventListener('visibilitychange', start);
-        window.removeEventListener('alvero:motion', start);
     }
     image.addEventListener('load', start);
     motion.addEventListener('change', start);
     document.addEventListener('visibilitychange', start);
-    window.addEventListener('alvero:motion', start);
     window.addEventListener('pagehide', destroy);
     window.addEventListener('pageshow', event => {
         if (event.persisted) {
@@ -81,7 +79,6 @@
             image.addEventListener('load', start);
             motion.addEventListener('change', start);
             document.addEventListener('visibilitychange', start);
-            window.addEventListener('alvero:motion', start);
             start();
         }
     });
