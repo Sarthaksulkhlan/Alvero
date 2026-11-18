@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#040406">
+  <meta name="author" content="Sarthak Sulkhlan">
   <meta name="description" content="ALVERO MARKETING — Building brands that people remember. Social Media, Branding & Performance Marketing turning ideas into impact.">
   <meta property="og:title" content="ALVERO MARKETING — Creative Growth Agency">
   <meta property="og:description" content="Building brands that people remember. Social Media • Branding • Performance. Turning ideas into impact.">
@@ -1511,6 +1512,9 @@
       gap: 14px;
     }
 
+    .studio-credit { margin-top: 3px; color: var(--text-muted); font: 500 9px/1.4 'DM Sans',sans-serif; letter-spacing:.13em; text-transform:uppercase; }
+    .studio-credit strong { color:rgba(247,230,207,.78); font-weight:500; }
+
     .studio-logo-strip {
       display: inline-flex;
       align-items: center;
@@ -2002,15 +2006,19 @@
     .flow-message.m1 { top:17%; left:7%; animation-delay:-1s; }.flow-message.m2 { top:28%; right:10%; animation-delay:-5s; }.flow-message.m3 { top:73%; left:12%; animation-delay:-8s; }.flow-message.m4 { top:79%; right:13%; animation-delay:-3s; }
     @keyframes flow-thread { from { stroke-dashoffset:0; transform:translate3d(-1%, -3%, 0) rotate(-.7deg); } to { stroke-dashoffset:-150; transform:translate3d(2%, 4%, 0) rotate(.8deg); } }
     @keyframes flow-message { from { transform:translate3d(-12px,-18px,0); opacity:.25; } to { transform:translate3d(20px,16px,0); opacity:.9; } }
+    .flow-sparks { position:absolute; inset:0; z-index:1; pointer-events:none; }
+    .flow-spark { position:absolute; display:grid; place-items:center; width:40px; height:40px; border:1px solid rgba(195,255,219,.12); border-radius:50%; background:rgba(4,35,19,.16); color:rgba(222,255,233,.78); font-size:17px; opacity:.28; filter:saturate(.7); box-shadow:0 0 28px rgba(71,255,146,.08); animation:flow-spark-float 7s ease-in-out infinite alternate; }
+    .flow-spark.s1 { top:36%; left:19%; animation-delay:-2s; }.flow-spark.s2 { top:63%; right:20%; animation-delay:-5s; }.flow-spark.s3 { top:22%; right:27%; animation-delay:-3s; }
+    @keyframes flow-spark-float { from { transform:translate3d(0,-6px,0) rotate(-5deg); } to { transform:translate3d(0,8px,0) rotate(5deg); } }
     .experience-portal::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 45%, transparent 20%, rgba(0,0,0,.17) 100%); z-index: 1; }
     .flow-nav { position: absolute; z-index: 3; top: 16px; left: 30px; right: 30px; height: 62px; border-radius: 64px; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
     .flow-brand, .flow-links, .flow-talk { position: absolute; top: 50%; transform: translateY(-50%); display: flex; align-items: center; color: #fff; text-decoration: none; }
     .flow-brand { left: 36px; gap: 9px; font-size: 20px; font-weight: 600; letter-spacing: .12em; }
     .flow-brand-mark { display: grid; width: 20px; height: 20px; place-items: center; border: 1px solid rgba(190,255,219,.9); border-radius: 50%; font-family: Georgia, serif; font-size: 15px; font-style: italic; letter-spacing: 0; }
     .flow-links { left: 50%; transform: translate(-50%,-50%); gap: clamp(18px, 3.3vw, 62px); font-size: 16px; white-space: nowrap; }
-    .flow-links a { position:relative; padding:12px 2px; color: rgba(255,255,255,.76); text-decoration:none; transition: color .35s ease, transform .35s cubic-bezier(.2,.8,.2,1); }
-    .flow-links a::after { content:""; position:absolute; left:0; right:0; bottom:5px; height:1px; background:linear-gradient(90deg, transparent, rgba(185,255,215,.92), transparent); transform:scaleX(.12); transform-origin:center; opacity:0; transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s ease; }
-    .flow-links a:hover, .flow-links a:focus-visible { color:#fff; transform:translateY(-2px); outline:none; }
+    .flow-links a { position:relative; padding:11px 13px; border:1px solid transparent; border-radius:24px; color: rgba(255,255,255,.76); text-decoration:none; transition: color .35s ease, transform .35s cubic-bezier(.2,.8,.2,1), background .4s ease, border-color .4s ease, box-shadow .4s ease; }
+    .flow-links a::after { content:""; position:absolute; left:13px; right:13px; bottom:6px; height:1px; background:linear-gradient(90deg, transparent, rgba(185,255,215,.92), transparent); transform:scaleX(.12); transform-origin:center; opacity:0; transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s ease; }
+    .flow-links a:hover, .flow-links a:focus-visible { color:#fff; transform:translateY(-2px); background:linear-gradient(140deg, rgba(153,255,194,.13), rgba(255,255,255,.035)); border-color:rgba(193,255,217,.22); box-shadow:inset 0 1px rgba(255,255,255,.08), 0 8px 24px rgba(0,0,0,.16), 0 0 22px rgba(63,255,145,.06); outline:none; }
     .flow-links a:hover::after, .flow-links a:focus-visible::after { transform:scaleX(1); opacity:1; }
     .flow-brand-mark { transition:background .4s ease, box-shadow .4s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
     .flow-brand:hover .flow-brand-mark, .flow-brand:focus-visible .flow-brand-mark { background:rgba(157,255,194,.16); box-shadow:0 0 22px rgba(93,255,163,.24); transform:rotate(-12deg); }
@@ -2026,12 +2034,14 @@
     .flow-exit { position:absolute; z-index:3; bottom:22px; left:50%; transform:translateX(-50%); border:0; padding:10px 16px; background:transparent; color:rgba(232,255,240,.65); font:500 11px/1 ui-monospace, Consolas, monospace; letter-spacing:.17em; cursor:pointer; text-transform:uppercase; }
     .flow-exit:hover { color:#fff; }
     .flow-scroll-hint { position:absolute; z-index:2; bottom:58px; left:50%; transform:translateX(-50%); color:rgba(232,255,240,.48); font:500 10px/1 ui-monospace, Consolas, monospace; letter-spacing:.22em; pointer-events:none; }
+    .flow-credit { position:absolute; z-index:3; right:30px; bottom:25px; color:rgba(232,255,240,.42); font:500 9px/1 ui-monospace,Consolas,monospace; letter-spacing:.12em; }
+    .flow-credit strong { color:rgba(217,255,230,.72); font-weight:500; }
     .experience-portal.is-ready [data-flow-rise] { animation: flow-rise .8s cubic-bezier(.2,.7,.2,1) both; }
     .experience-portal.is-ready .flow-eyebrow { animation-delay: .08s; }.experience-portal.is-ready .flow-title { animation-delay: .14s; }.experience-portal.is-ready .flow-subline { animation-delay: .2s; }
     @keyframes flow-rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
-    @media (max-width: 760px) { .flow-nav { top:12px; left:16px; right:16px; height:48px; }.flow-brand { left:18px; font-size:15px; }.flow-brand-mark { width:16px; height:16px; font-size:12px; }.flow-links { display:none; }.flow-talk { height:40px; right:4px; padding-left:18px; gap:12px; font-size:14px; }.flow-talk i { width:34px; height:34px; font-size:16px; }.flow-hero { width:calc(100% - 32px); }.flow-title { font-size:clamp(43px, 13vw, 70px); }.flow-subline { font-size:9px; letter-spacing:.16em; }.flow-scroll-hint { bottom:56px; } }
+    @media (max-width: 760px) { .flow-nav { top:12px; left:16px; right:16px; height:48px; }.flow-brand { left:18px; font-size:15px; }.flow-brand-mark { width:16px; height:16px; font-size:12px; }.flow-links { display:none; }.flow-talk { height:40px; right:4px; padding-left:18px; gap:12px; font-size:14px; }.flow-talk i { width:34px; height:34px; font-size:16px; }.flow-hero { width:calc(100% - 32px); }.flow-title { font-size:clamp(43px, 13vw, 70px); }.flow-subline { font-size:9px; letter-spacing:.16em; }.flow-scroll-hint { bottom:56px; }.flow-credit { right:16px; bottom:21px; font-size:8px; }.flow-spark.s1 { left:8%; top:31%; }.flow-spark.s2 { right:8%; top:66%; }.flow-spark.s3 { top:20%; right:12%; } }
     @media (prefers-reduced-motion: reduce) { .experience-portal.is-ready [data-flow-rise] { animation:none; } }
-    @media (prefers-reduced-motion: reduce) { .chapter-counter.is-transitioning .chapter-counter-rule { animation-duration:.01ms; } .flow-links a, .flow-links a::after, .flow-talk, .flow-talk i { transition-duration:.01ms; } }
+    @media (prefers-reduced-motion: reduce) { .chapter-counter.is-transitioning .chapter-counter-rule { animation-duration:.01ms; } .flow-links a, .flow-links a::after, .flow-talk, .flow-talk i, .impact-digit-reel { transition-duration:.01ms; } .flow-spark { animation:none; } }
 </style>
   <script type="importmap">
     {
@@ -2346,6 +2356,7 @@
               <span class="copy-label">Copy Email</span>
             </button>
           </div>
+          <p class="studio-credit">Built by <strong>Sarthak Sulkhlan</strong></p>
         </div>
       </div>
     </section>
@@ -2381,6 +2392,7 @@
       <svg viewBox="0 0 1440 900" preserveAspectRatio="none"><defs><linearGradient id="flow-thread-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0aff7f" stop-opacity="0"/><stop offset=".32" stop-color="#aef0c0"/><stop offset=".62" stop-color="#34e89a"/><stop offset="1" stop-color="#0aff7f" stop-opacity="0"/></linearGradient></defs><path class="flow-thread thick" d="M160,-80 C150,190 460,116 420,360 S720,608 650,960"/><path class="flow-thread" d="M330,-100 C250,180 680,150 570,430 S900,680 840,970"/><path class="flow-thread" d="M760,-80 C880,140 590,310 830,500 S1000,720 1140,980"/><path class="flow-thread thick" d="M1040,-100 C930,210 1260,240 1080,480 S1270,690 1320,950"/><path class="flow-thread" d="M1300,-90 C1160,170 1380,340 1210,530 S1390,710 1290,940"/></svg>
       <span class="flow-message box m1">ATTENTION / EARNED</span><span class="flow-message m2">POSITIONING → SIGNAL</span><span class="flow-message m3">IDEAS INTO IMPACT</span><span class="flow-message box m4">BRANDS / IN MOTION</span>
     </div>
+    <div class="flow-sparks" aria-hidden="true"><span class="flow-spark s1">✨</span><span class="flow-spark s2">🎯</span><span class="flow-spark s3">📈</span></div>
     <header class="flow-nav" data-flow-rise>
       <a class="flow-brand" href="/" data-close-experience aria-label="Return to Alvero homepage"><span class="flow-brand-mark">A</span> ALVERO</a>
       <nav class="flow-links" aria-label="Portal navigation"><a href="/">Pages</a><a href="#slide-2" data-portal-section="slide-2">About</a><a href="#slide-3" data-portal-section="slide-3">Services</a><a href="#slide-4" data-portal-section="slide-4">Work</a><a href="#slide-5" data-portal-section="slide-5">Pricing</a></nav>
@@ -2389,6 +2401,7 @@
     <div class="flow-hero"><p class="flow-eyebrow" data-flow-rise>ALVERO — THE MARKETING AGENCY</p><h1 class="flow-title" data-flow-rise>Make your brand <em>impossible to ignore.</em></h1><p class="flow-subline" data-flow-rise>STRATEGY · IDENTITY · MOTION</p></div>
     <span class="flow-scroll-hint">SCROLL TO ENTER ↓</span>
     <button class="flow-exit" type="button" data-close-experience>← Back to Alvero</button>
+    <span class="flow-credit">BUILT BY <strong>SARTHAK SULKHLAN</strong></span>
   </section>
   <script type="module" src="/js/flow-wave-portal.js"></script>
 </body>
