@@ -459,13 +459,15 @@ export function initAlveroScene({ canvas, onScrollUpdate }) {
     mouseX += (targetMouseX - mouseX) * pointerAlpha;
     mouseY += (targetMouseY - mouseY) * pointerAlpha;
 
-    // Gentle interactive + scroll-driven sculptural motion
+    // Preserve the established interactive scroll orbit and reveal timing.
     modelPivot.rotation.y = mouseX * 0.28 + currentScroll * 0.45;
     modelPivot.rotation.x = mouseY * 0.16;
     sculpture.rotation.y = Math.sin(elapsedTime * 0.32) * 0.08;
+    const logoScaleProgress = Math.max(0, Math.min(1, (currentScroll - 0.08) / 0.2));
+    const easedLogoScale = logoScaleProgress * logoScaleProgress * (3 - 2 * logoScaleProgress);
+    sculpture.scale.setScalar(1 - 0.78 * easedLogoScale);
     innerCore.rotation.z = elapsedTime * 0.14 + currentScroll * 2.2;
     orbitInner.rotation.z = -0.42 + elapsedTime * 0.08;
-
     // Sparks physics with scroll velocity turbulence
     const positions = sparkParticles.geometry.attributes.position.array;
     const scrollVelocity = Math.abs(targetScroll - currentScroll);
