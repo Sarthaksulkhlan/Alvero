@@ -80,7 +80,7 @@ function renderImpactStats() {
     (stat, idx) => `
       <div class="impact-stat-card">
         <div class="impact-stat-index">0${idx + 1}</div>
-        <div class="impact-stat-value">${stat.value}</div>
+        <div class="impact-stat-value" data-impact-value data-target-value="${stat.value}">${stat.value}</div>
         <div class="impact-stat-label">${stat.label}</div>
         <div class="impact-stat-note">${stat.note}</div>
       </div>
@@ -446,6 +446,7 @@ export function initAlveroUI() {
   let lastChapterIndex = -99;
   let counterFrame = 0;
   let displayedChapter = 1;
+  let impactShuffleTimer = 0;
 
   function transitionChapterCounter(index) {
     if (!chapterCounter || !chapterCounterCurrent || !chapterCounterLabel || index < 0) return;
@@ -475,6 +476,71 @@ export function initAlveroUI() {
     counterFrame = requestAnimationFrame(tick);
   }
 
+  function shuffleImpactValues() {
+    const values = Array.from(document.querySelectorAll('[data-impact-value]'));
+    if (!values.length) return;
+    window.clearTimeout(impactShuffleTimer);
+    values.forEach((value) => { value.textContent = value.dataset.targetValue; });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const rollingDigits = [];
+    values.forEach((value) => {
+      const target = value.dataset.targetValue;
+      const fragment = document.createDocumentFragment();
+      let digitIndex = 0;
+
+      for (const character of target) {
+        if (!/\d/.test(character)) {
+          const staticPart = document.createElement('span');
+          staticPart.textContent = character;
+          staticPart.setAttribute('aria-hidden', 'true');
+          fragment.append(staticPart);
+          continue;
+        }
+
+        const digit = Number(character);
+        const finalPosition = 20 + digit;
+        const startPosition = finalPosition + (digitIndex % 2 === 0 ? 10 : -10);
+        const windowEl = document.createElement('span');
+        const reel = document.createElement('span');
+        windowEl.className = 'impact-digit-window';
+        windowEl.setAttribute('aria-hidden', 'true');
+        reel.className = 'impact-digit-reel';
+        reel.innerHTML = Array.from({ length: 5 }, () => '0123456789')
+          .join('')
+          .split('')
+          .map((number) => `<span>${number}</span>`)
+          .join('');
+        reel.style.transform = `translateY(-${startPosition}em)`;
+        windowEl.append(reel);
+        fragment.append(windowEl);
+        rollingDigits.push({ reel, finalPosition, digitIndex });
+        digitIndex += 1;
+      }
+
+      value.setAttribute('role', 'img');
+      value.setAttribute('aria-label', target);
+      value.replaceChildren(fragment);
+    });
+
+    // Commit the starting wheel positions before animating each digit to its real value.
+    void values[0].offsetHeight;
+    requestAnimationFrame(() => {
+      rollingDigits.forEach(({ reel, finalPosition, digitIndex }) => {
+        reel.style.transitionDelay = `${digitIndex * 28}ms`;
+        reel.style.transform = `translateY(-${finalPosition}em)`;
+      });
+    });
+
+    impactShuffleTimer = window.setTimeout(() => {
+      values.forEach((value) => {
+        value.textContent = value.dataset.targetValue;
+        value.removeAttribute('role');
+        value.removeAttribute('aria-label');
+      });
+    }, 2650);
+  }
+
   return function updateUI(currentScroll) {
     const activeIndex = getActiveChapterIndex(currentScroll, CHAPTERS);
     const fills = computeDashProgress(currentScroll, CHAPTERS.length);
@@ -488,6 +554,7 @@ export function initAlveroUI() {
     if (activeIndex !== lastChapterIndex) {
       lastChapterIndex = activeIndex;
       transitionChapterCounter(activeIndex);
+      if (activeIndex === 4) shuffleImpactValues();
       slides.forEach((slideEl, idx) => {
         if (slideEl) {
           const isActive = idx === activeIndex;

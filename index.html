@@ -1385,6 +1385,21 @@
       color: var(--champagne);
     }
 
+    .impact-digit-window {
+      display: inline-block;
+      height: 1em;
+      overflow: hidden;
+      vertical-align: top;
+      line-height: 1em;
+      font-variant-numeric: tabular-nums;
+    }
+    .impact-digit-reel {
+      display: block;
+      will-change: transform;
+      transition: transform 2.35s cubic-bezier(.18,.72,.18,1);
+    }
+    .impact-digit-reel span { display:block; height:1em; line-height:1em; }
+
     .impact-stat-label {
       font-size: 13px;
       font-weight: 600;
