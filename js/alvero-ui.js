@@ -321,6 +321,33 @@ function setupCopyEmail() {
   });
 }
 
+function setupNewsletterSignup() {
+  const form = document.getElementById('newsletter-form');
+  const emailInput = document.getElementById('newsletter-email');
+  const status = document.getElementById('newsletter-status');
+  if (!form || !emailInput || !status) return;
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const email = emailInput.value.trim();
+    if (!email) return;
+    const subject = encodeURIComponent('Alvero newsletter subscription');
+    const body = encodeURIComponent(`Please add ${email} to the Alvero Marketing newsletter.`);
+    status.textContent = 'Your email app is opening. Send the message to complete your signup.';
+    window.location.href = `mailto:${BRAND_INFO.email}?subject=${subject}&body=${body}`;
+  });
+}
+
+function setupLicenseDialog() {
+  const dialog = document.getElementById('license-dialog');
+  const trigger = document.querySelector('[data-open-license]');
+  if (!dialog || !trigger || typeof dialog.showModal !== 'function') return;
+  trigger.addEventListener('click', () => dialog.showModal());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+}
+
 function setupCursor() {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const cursorInner = document.querySelector('.cursor-inner');
@@ -430,6 +457,8 @@ export function initAlveroUI() {
   setupPortfolioFilters();
   setupNavigation();
   setupCopyEmail();
+  setupNewsletterSignup();
+  setupLicenseDialog();
   setupCursor();
   setupCreativeImageTrail();
 

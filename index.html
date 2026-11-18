@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#040406">
   <meta name="author" content="Sarthak Sulkhlan">
+  <meta name="copyright" content="© 2026 Alvero Marketing">
   <meta name="description" content="ALVERO MARKETING — Building brands that people remember. Social Media, Branding & Performance Marketing turning ideas into impact.">
   <meta property="og:title" content="ALVERO MARKETING — Creative Growth Agency">
   <meta property="og:description" content="Building brands that people remember. Social Media • Branding • Performance. Turning ideas into impact.">
@@ -1514,6 +1515,29 @@
 
     .studio-credit { margin-top: 3px; color: var(--text-muted); font: 500 9px/1.4 'DM Sans',sans-serif; letter-spacing:.13em; text-transform:uppercase; }
     .studio-credit strong { color:rgba(247,230,207,.78); font-weight:500; }
+    #slide-6 { max-height:calc(100vh - 150px); overflow-y:auto; scrollbar-width:thin; scrollbar-color:rgba(236,192,138,.3) transparent; }
+    .studio-ending { margin-top:14px; }
+    .newsletter-signup { display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,.95fr); align-items:center; gap:22px; padding:18px 20px; border:1px solid rgba(236,192,138,.2); border-radius:12px; background:linear-gradient(110deg,rgba(247,230,207,.055),rgba(255,255,255,.018)); }
+    .newsletter-kicker { margin:0 0 5px; color:var(--gold); font:500 9px/1.2 'DM Mono',monospace; letter-spacing:.16em; text-transform:uppercase; }
+    .newsletter-title { margin:0; color:var(--text-primary); font-size:18px; font-weight:500; letter-spacing:-.03em; }
+    .newsletter-copy { margin:5px 0 0; color:var(--text-muted); font-size:11px; line-height:1.5; }
+    .newsletter-form { display:flex; gap:8px; }
+    .newsletter-input { min-width:0; flex:1; height:42px; padding:0 13px; border:1px solid rgba(255,255,255,.16); border-radius:7px; outline:none; background:rgba(4,4,6,.62); color:var(--text-primary); font:400 12px 'DM Sans',sans-serif; }
+    .newsletter-input:focus { border-color:rgba(236,192,138,.65); box-shadow:0 0 0 3px rgba(236,192,138,.08); }
+    .newsletter-submit { height:42px; padding:0 14px; border:1px solid rgba(236,192,138,.42); border-radius:7px; background:rgba(236,192,138,.12); color:var(--champagne); font:500 10px 'DM Sans',sans-serif; letter-spacing:.05em; cursor:pointer; transition:background .2s ease,border-color .2s ease; }
+    .newsletter-submit:hover { background:rgba(236,192,138,.2); border-color:rgba(236,192,138,.7); }
+    .newsletter-status { min-height:1em; margin:7px 0 0; color:var(--text-muted); font-size:10px; }
+    .studio-legal-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 3px 2px; color:rgba(255,255,255,.38); font:500 8px 'DM Mono',monospace; letter-spacing:.12em; text-transform:uppercase; }
+    .license-trigger { padding:6px 9px; border:1px solid rgba(236,192,138,.2); border-radius:4px; background:rgba(255,255,255,.025); color:rgba(247,230,207,.7); font:500 8px 'DM Mono',monospace; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; transition:background .2s ease,border-color .2s ease,color .2s ease; }
+    .license-trigger:hover, .license-trigger:focus-visible { border-color:rgba(236,192,138,.55); background:rgba(236,192,138,.08); color:var(--champagne); outline:none; }
+    .license-dialog { width:min(420px,calc(100% - 32px)); padding:0; border:1px solid rgba(236,192,138,.28); border-radius:14px; background:#111016; color:var(--text-primary); box-shadow:0 24px 90px rgba(0,0,0,.58); }
+    .license-dialog::backdrop { background:rgba(0,0,0,.68); backdrop-filter:blur(7px); }
+    .license-dialog-inner { padding:24px; }
+    .license-dialog-kicker { margin:0 0 12px; color:var(--gold); font:500 9px 'DM Mono',monospace; letter-spacing:.17em; text-transform:uppercase; }
+    .license-dialog h3 { margin:0 0 10px; font-size:23px; font-weight:500; letter-spacing:-.04em; }
+    .license-dialog p { margin:0 0 12px; color:var(--text-secondary); font-size:13px; line-height:1.65; }
+    .license-dialog .license-copyright { margin:18px 0; padding-top:14px; border-top:1px solid var(--hairline-soft); color:var(--text-muted); font-size:11px; }
+    .license-dialog-close { padding:9px 14px; border:1px solid rgba(236,192,138,.34); border-radius:6px; background:rgba(236,192,138,.1); color:var(--champagne); font:500 11px 'DM Sans',sans-serif; cursor:pointer; }
 
     .studio-logo-strip {
       display: inline-flex;
@@ -2040,6 +2064,8 @@
     .experience-portal.is-ready .flow-eyebrow { animation-delay: .08s; }.experience-portal.is-ready .flow-title { animation-delay: .14s; }.experience-portal.is-ready .flow-subline { animation-delay: .2s; }
     @keyframes flow-rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
     @media (max-width: 760px) { .flow-nav { top:12px; left:16px; right:16px; height:48px; }.flow-brand { left:18px; font-size:15px; }.flow-brand-mark { width:16px; height:16px; font-size:12px; }.flow-links { display:none; }.flow-talk { height:40px; right:4px; padding-left:18px; gap:12px; font-size:14px; }.flow-talk i { width:34px; height:34px; font-size:16px; }.flow-hero { width:calc(100% - 32px); }.flow-title { font-size:clamp(43px, 13vw, 70px); }.flow-subline { font-size:9px; letter-spacing:.16em; }.flow-scroll-hint { bottom:56px; }.flow-credit { right:16px; bottom:21px; font-size:8px; }.flow-spark.s1 { left:8%; top:31%; }.flow-spark.s2 { right:8%; top:66%; }.flow-spark.s3 { top:20%; right:12%; } }
+    @media (max-width: 900px) { .newsletter-signup { grid-template-columns:1fr; gap:14px; padding:16px; }.newsletter-form { width:100%; } }
+    @media (max-width: 430px) { .newsletter-form { flex-direction:column; }.newsletter-submit { width:100%; }.studio-legal-footer { align-items:flex-start; flex-direction:column; } }
     @media (prefers-reduced-motion: reduce) { .experience-portal.is-ready [data-flow-rise] { animation:none; } }
     @media (prefers-reduced-motion: reduce) { .chapter-counter.is-transitioning .chapter-counter-rule { animation-duration:.01ms; } .flow-links a, .flow-links a::after, .flow-talk, .flow-talk i, .impact-digit-reel { transition-duration:.01ms; } .flow-spark { animation:none; } }
 </style>
@@ -2359,6 +2385,27 @@
           <p class="studio-credit">Built by <strong>Sarthak Sulkhlan</strong></p>
         </div>
       </div>
+
+      <div class="studio-ending">
+        <section class="newsletter-signup" aria-labelledby="newsletter-title">
+          <div>
+            <p class="newsletter-kicker">The Alvero dispatch</p>
+            <h3 class="newsletter-title" id="newsletter-title">Good ideas, delivered occasionally.</h3>
+            <p class="newsletter-copy">A considered note on brand, culture, and growth. No noise.</p>
+          </div>
+          <div>
+            <form class="newsletter-form" id="newsletter-form">
+              <input class="newsletter-input" id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="Your email address" aria-label="Your email address" required>
+              <button class="newsletter-submit" type="submit">Subscribe ↗</button>
+            </form>
+            <p class="newsletter-status" id="newsletter-status" aria-live="polite">Your email app will open to complete signup.</p>
+          </div>
+        </section>
+        <footer class="studio-legal-footer">
+          <span>© 2026 Alvero Marketing</span>
+          <button class="license-trigger" type="button" data-open-license>License &amp; credits ↗</button>
+        </footer>
+      </div>
     </section>
 
     <!-- Mobile Bottom Chapter Rail -->
@@ -2371,6 +2418,16 @@
       <button type="button" class="mobile-rail-btn" data-chapter-index="5"><span>06</span><span>Studio</span></button>
     </nav>
   </div>
+
+  <dialog class="license-dialog" id="license-dialog" aria-labelledby="license-dialog-title">
+    <div class="license-dialog-inner">
+      <p class="license-dialog-kicker">Alvero Marketing · License &amp; credits</p>
+      <h3 id="license-dialog-title">Brand &amp; content use</h3>
+      <p>Built by <strong>Sarthak Sulkhlan for Alvero</strong>.</p>
+      <p class="license-copyright">© 2026 Alvero Marketing. All rights reserved. Alvero brand assets and original creative content may not be reproduced or redistributed without written permission.</p>
+      <form method="dialog"><button class="license-dialog-close" type="submit">Close</button></form>
+    </div>
+  </dialog>
 
   <script type="module">
     import { initAlveroUI } from '/js/alvero-ui.js';
