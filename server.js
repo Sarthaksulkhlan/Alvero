@@ -19,7 +19,7 @@ app.use('/assets', express.static(path.join(__dirname, 'assets')));
 app.use('/public', express.static(path.join(__dirname, 'public')));
 app.use('/js', express.static(path.join(__dirname, 'js')));
 
-app.get(['/', '/index.html'], (_req, res) => {
+app.get(['/', '/index.html', '/experience', '/experience/'], (_req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 

@@ -111,7 +111,7 @@
         border-radius: 50%;
         transform: translate(-50%, -50%);
         pointer-events: none;
-        z-index: 9999;
+        z-index: 10002;
       }
       .cursor-outer {
         display: block;
@@ -122,7 +122,7 @@
         border-radius: 50%;
         transform: translate(-50%, -50%);
         pointer-events: none;
-        z-index: 9998;
+        z-index: 10001;
         transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease;
       }
       .cursor-outer.is-hovering {
@@ -1939,6 +1939,44 @@
 @media (max-width: 760px) {
     .brand-logo-frame .brand { width: 96%; height: 60%; }
 }
+    /* Flow Wave is a self-contained route overlay; it never becomes the homepage background. */
+    .experience-portal[hidden] { display: none; }
+    .experience-portal { position: fixed; inset: 0; z-index: 10000; overflow: hidden; background: #000; color: #fff; isolation: isolate; font-family: "DM Sans", Arial, sans-serif; }
+    .flow-wave-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .flow-tangle { position:absolute; inset:0; z-index:1; overflow:hidden; pointer-events:none; opacity:.78; mix-blend-mode:screen; }
+    .flow-tangle svg { width:100%; height:100%; overflow:visible; }
+    .flow-thread { fill:none; stroke:url(#flow-thread-gradient); stroke-width:1; stroke-linecap:round; stroke-dasharray:2 13; opacity:.75; animation: flow-thread 12s ease-in-out infinite alternate; }
+    .flow-thread.thick { stroke-width:1.8; opacity:.38; stroke-dasharray:1 18; animation-duration:16s; animation-direction:alternate-reverse; }
+    .flow-thread:nth-child(2n) { animation-delay:-4s; }.flow-thread:nth-child(3n) { animation-delay:-8s; }
+    .flow-message { position:absolute; display:flex; align-items:center; gap:9px; color:rgba(211,255,229,.68); font:500 9px/1 ui-monospace,Consolas,monospace; letter-spacing:.18em; white-space:nowrap; text-transform:uppercase; animation: flow-message 11s cubic-bezier(.4,0,.3,1) infinite alternate; }
+    .flow-message::before { content:""; width:6px; height:6px; border:1px solid rgba(154,255,198,.72); border-radius:50%; box-shadow:0 0 15px rgba(75,255,150,.5); }
+    .flow-message.box { padding:10px 13px; border:1px solid rgba(176,255,210,.18); background:rgba(0,37,20,.11); backdrop-filter:blur(3px); border-radius:2px; }
+    .flow-message.m1 { top:17%; left:7%; animation-delay:-1s; }.flow-message.m2 { top:28%; right:10%; animation-delay:-5s; }.flow-message.m3 { top:73%; left:12%; animation-delay:-8s; }.flow-message.m4 { top:79%; right:13%; animation-delay:-3s; }
+    @keyframes flow-thread { from { stroke-dashoffset:0; transform:translate3d(-1%, -3%, 0) rotate(-.7deg); } to { stroke-dashoffset:-150; transform:translate3d(2%, 4%, 0) rotate(.8deg); } }
+    @keyframes flow-message { from { transform:translate3d(-12px,-18px,0); opacity:.25; } to { transform:translate3d(20px,16px,0); opacity:.9; } }
+    .experience-portal::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 45%, transparent 20%, rgba(0,0,0,.17) 100%); z-index: 1; }
+    .flow-nav { position: absolute; z-index: 3; top: 16px; left: 30px; right: 30px; height: 62px; border-radius: 64px; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .flow-brand, .flow-links, .flow-talk { position: absolute; top: 50%; transform: translateY(-50%); display: flex; align-items: center; color: #fff; text-decoration: none; }
+    .flow-brand { left: 36px; gap: 9px; font-size: 20px; font-weight: 600; letter-spacing: .12em; }
+    .flow-brand-mark { display: grid; width: 20px; height: 20px; place-items: center; border: 1px solid rgba(190,255,219,.9); border-radius: 50%; font-family: Georgia, serif; font-size: 15px; font-style: italic; letter-spacing: 0; }
+    .flow-links { left: 50%; transform: translate(-50%,-50%); gap: clamp(18px, 3.3vw, 62px); font-size: 16px; white-space: nowrap; }
+    .flow-links a { color: inherit; text-decoration: none; opacity: .88; transition: opacity .2s ease; }
+    .flow-links a:hover { opacity: 1; text-decoration: underline; text-underline-offset: .3em; }
+    .flow-talk { right: 4px; gap: 22px; height: 54px; padding: 0 4px 0 34px; border-radius: 54px; background: #000; font-size: 16px; font-weight: 600; color: #fff; }
+    .flow-talk i { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:#fff; color:#04170d; font-style:normal; font-size:20px; }
+    .flow-hero { position: absolute; z-index: 2; top: 50%; left: 50%; transform: translate(-50%,-50%); width: min(1050px, calc(100% - 48px)); text-align: center; pointer-events: none; }
+    .flow-eyebrow { margin: 0 0 24px; color: rgba(226,255,238,.72); font-family: ui-monospace, Consolas, monospace; font-size: 11px; font-weight: 500; letter-spacing: .24em; }
+    .flow-title { margin: 0; font-size: clamp(48px, 6vw, 98px); font-weight: 400; letter-spacing: -.065em; line-height: .94; color: #fff; }
+    .flow-title em { display: block; margin-top: .06em; font-family: Georgia, "Times New Roman", serif; font-size: 1.35em; font-weight: 400; font-style: italic; letter-spacing: -.075em; background: linear-gradient(100deg, rgba(191,255,218,.55), #fff 47%, rgba(135,255,190,.75)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .flow-subline { margin: 30px 0 0; color: rgba(231,255,240,.9); font-family: ui-monospace, Consolas, monospace; font-size: 11px; letter-spacing: .22em; }
+    .flow-exit { position:absolute; z-index:3; bottom:22px; left:50%; transform:translateX(-50%); border:0; padding:10px 16px; background:transparent; color:rgba(232,255,240,.65); font:500 11px/1 ui-monospace, Consolas, monospace; letter-spacing:.17em; cursor:pointer; text-transform:uppercase; }
+    .flow-exit:hover { color:#fff; }
+    .flow-scroll-hint { position:absolute; z-index:2; bottom:58px; left:50%; transform:translateX(-50%); color:rgba(232,255,240,.48); font:500 10px/1 ui-monospace, Consolas, monospace; letter-spacing:.22em; pointer-events:none; }
+    .experience-portal.is-ready [data-flow-rise] { animation: flow-rise .8s cubic-bezier(.2,.7,.2,1) both; }
+    .experience-portal.is-ready .flow-eyebrow { animation-delay: .08s; }.experience-portal.is-ready .flow-title { animation-delay: .14s; }.experience-portal.is-ready .flow-subline { animation-delay: .2s; }
+    @keyframes flow-rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+    @media (max-width: 760px) { .flow-nav { top:12px; left:16px; right:16px; height:48px; }.flow-brand { left:18px; font-size:15px; }.flow-brand-mark { width:16px; height:16px; font-size:12px; }.flow-links { display:none; }.flow-talk { height:40px; right:4px; padding-left:18px; gap:12px; font-size:14px; }.flow-talk i { width:34px; height:34px; font-size:16px; }.flow-hero { width:calc(100% - 32px); }.flow-title { font-size:clamp(43px, 13vw, 70px); }.flow-subline { font-size:9px; letter-spacing:.16em; }.flow-scroll-hint { bottom:56px; } }
+    @media (prefers-reduced-motion: reduce) { .experience-portal.is-ready [data-flow-rise] { animation:none; } }
 </style>
   <script type="importmap">
     {
@@ -2060,7 +2098,7 @@
       </nav>
 
       <div class="header-actions">
-        <a href="mailto:alvero.inn@gmail.com" class="contact-btn">
+        <a href="/experience" class="contact-btn" data-open-experience>
           Let’s Talk <span class="btn-circle" aria-hidden="true"></span>
         </a>
         <button
@@ -2103,7 +2141,7 @@
       <span class="hero-disciplines slide-panel">Social Media • Branding • Performance</span>
 
       <div class="hero-actions slide-panel">
-        <a href="#slide-4" class="btn-primary-gradient" data-chapter-index="3">Explore Our Work</a>
+        <a href="/experience" class="btn-primary-gradient" data-open-experience>Explore Our Work</a>
         <a href="mailto:alvero.inn@gmail.com" class="btn-ghost-editorial">alvero.inn@gmail.com</a>
       </div>
     </section>
@@ -2276,5 +2314,21 @@
     });
   </script>
 <script src="assets/logo-reveal.js" defer></script>
+  <section class="experience-portal" id="experience-portal" hidden aria-hidden="true" aria-label="Alvero Flow Wave experience">
+    <canvas id="scene" class="flow-wave-canvas"></canvas>
+    <div class="flow-tangle" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="none"><defs><linearGradient id="flow-thread-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0aff7f" stop-opacity="0"/><stop offset=".32" stop-color="#aef0c0"/><stop offset=".62" stop-color="#34e89a"/><stop offset="1" stop-color="#0aff7f" stop-opacity="0"/></linearGradient></defs><path class="flow-thread thick" d="M160,-80 C150,190 460,116 420,360 S720,608 650,960"/><path class="flow-thread" d="M330,-100 C250,180 680,150 570,430 S900,680 840,970"/><path class="flow-thread" d="M760,-80 C880,140 590,310 830,500 S1000,720 1140,980"/><path class="flow-thread thick" d="M1040,-100 C930,210 1260,240 1080,480 S1270,690 1320,950"/><path class="flow-thread" d="M1300,-90 C1160,170 1380,340 1210,530 S1390,710 1290,940"/></svg>
+      <span class="flow-message box m1">ATTENTION / EARNED</span><span class="flow-message m2">POSITIONING → SIGNAL</span><span class="flow-message m3">IDEAS INTO IMPACT</span><span class="flow-message box m4">BRANDS / IN MOTION</span>
+    </div>
+    <header class="flow-nav" data-flow-rise>
+      <a class="flow-brand" href="/" data-close-experience aria-label="Return to Alvero homepage"><span class="flow-brand-mark">A</span> ALVERO</a>
+      <nav class="flow-links" aria-label="Portal navigation"><a href="/">Pages</a><a href="#slide-2" data-portal-section="slide-2">About</a><a href="#slide-3" data-portal-section="slide-3">Services</a><a href="#slide-4" data-portal-section="slide-4">Work</a><a href="#slide-5" data-portal-section="slide-5">Pricing</a></nav>
+      <a class="flow-talk" href="mailto:alvero.inn@gmail.com">Let’s Talk <i>→</i></a>
+    </header>
+    <div class="flow-hero"><p class="flow-eyebrow" data-flow-rise>ALVERO — THE MARKETING AGENCY</p><h1 class="flow-title" data-flow-rise>Make your brand <em>impossible to ignore.</em></h1><p class="flow-subline" data-flow-rise>STRATEGY · IDENTITY · MOTION</p></div>
+    <span class="flow-scroll-hint">SCROLL TO ENTER ↓</span>
+    <button class="flow-exit" type="button" data-close-experience>← Back to Alvero</button>
+  </section>
+  <script type="module" src="/js/flow-wave-portal.js"></script>
 </body>
 </html>
