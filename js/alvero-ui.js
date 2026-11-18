@@ -22,27 +22,21 @@ export function splitTitlesIntoChars() {
   const titles = document.querySelectorAll('.slide-title');
   titles.forEach((title) => {
     if (title.dataset.splitDone === 'true') return;
-    const raw = title.innerHTML.trim();
-    let newHTML = '';
+    const fragment = document.createDocumentFragment();
     let delayCounter = 0;
-    const parts = raw.split(/(<br\s*\/?>)/i);
-    parts.forEach((part) => {
-      if (part.toLowerCase().startsWith('<br')) {
-        newHTML += part;
-      } else {
-        for (let i = 0; i < part.length; i++) {
-          const ch = part[i];
-          if (ch === ' ') {
-            newHTML += ' ';
-          } else {
-            const delay = Math.min(delayCounter * 0.028, 0.52).toFixed(3);
-            newHTML += `<span class="char" style="transition-delay: ${delay}s">${ch}</span>`;
-            delayCounter++;
-          }
-        }
-      }
+    const lines = title.innerHTML.split(/<br\s*\/?>/i);
+    lines.forEach((line, index) => {
+      if (index) fragment.append(document.createElement('br'));
+      const lineWrap = document.createElement('span');
+      lineWrap.className = 'char';
+      lineWrap.style.transitionDelay = `${Math.min(delayCounter * 0.028, 0.52).toFixed(3)}s`;
+      const template = document.createElement('template');
+      template.innerHTML = line;
+      lineWrap.append(template.content);
+      fragment.append(lineWrap);
+      delayCounter += [...line.replace(/<[^>]*>/g, '')].filter((character) => !/\s/.test(character)).length;
     });
-    title.innerHTML = newHTML;
+    title.replaceChildren(fragment);
     title.dataset.splitDone = 'true';
   });
 }
@@ -56,9 +50,7 @@ function renderServicesGrid() {
       (service) => `
       <article class="service-card" tabindex="0">
         <div class="service-card-top">
-          <div class="service-icon-ring" aria-hidden="true">
-            ${SERVICE_ICONS[service.icon] || SERVICE_ICONS.spark}
-          </div>
+          <span class="service-icon-ring" aria-hidden="true">${String(service.number).padStart(2, '0')}</span>
           <span class="service-num">${service.number}</span>
         </div>
         <div class="service-tag">${service.tag}</div>
@@ -373,6 +365,47 @@ function setupCursor() {
   window.requestAnimationFrame(updateOuter);
 }
 
+function setupCreativeImageTrail() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const section = document.getElementById('slide-3');
+  if (!section) return;
+  const images = ['assets/portfolio-1.webp', 'assets/portfolio-2.webp', 'assets/portfolio-3.webp', 'assets/portfolio-4.webp'];
+  let imageIndex = 0;
+  let lastX = -Infinity;
+  let lastY = -Infinity;
+
+  section.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse' || !section.classList.contains('active')) return;
+    const dx = event.clientX - lastX;
+    const dy = event.clientY - lastY;
+    if (dx * dx + dy * dy < 72 * 72) return;
+    lastX = event.clientX;
+    lastY = event.clientY;
+
+    const card = document.createElement('span');
+    card.className = 'creative-trail-card';
+    card.setAttribute('aria-hidden', 'true');
+    card.style.left = `${event.clientX}px`;
+    card.style.top = `${event.clientY}px`;
+    card.style.setProperty('--trail-rotation', `${((imageIndex % 5) - 2) * 3}deg`);
+    card.style.setProperty('--trail-x', `${((imageIndex % 3) - 1) * 24}px`);
+    const image = document.createElement('img');
+    image.src = images[imageIndex % images.length];
+    image.alt = '';
+    card.append(image);
+    document.body.append(card);
+    window.setTimeout(() => card.remove(), 820);
+    imageIndex++;
+  }, { passive: true });
+
+  section.addEventListener('pointerleave', () => {
+    lastX = -Infinity;
+    lastY = -Infinity;
+  }, { passive: true });
+}
+
 export function initAlveroUI() {
   splitTitlesIntoChars();
   renderServicesGrid();
@@ -382,6 +415,7 @@ export function initAlveroUI() {
   setupNavigation();
   setupCopyEmail();
   setupCursor();
+  setupCreativeImageTrail();
 
   const slides = CHAPTERS.map((ch) => document.getElementById(ch.id));
   const dashFills = CHAPTERS.map((_, i) => document.getElementById(`dash-fill-${i + 1}`));
