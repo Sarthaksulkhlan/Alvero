@@ -88,6 +88,19 @@ function renderImpactStats() {
   ).join('');
 }
 
+function renderCaseStudy(item) {
+  if (!item.caseStudy) return '';
+  const details = [
+    ['Objective', item.caseStudy.objective],
+    ['Strategy', item.caseStudy.strategy],
+    ['Creative', item.caseStudy.creative],
+    ['Reported result', `${item.metric.replace(' Views', '')} organic views`]
+  ];
+  return `<div class="portfolio-case-study"><div class="portfolio-case-grid">${details.map(([label, value], index) => `
+    <div class="portfolio-case-point ${index === 3 ? 'is-result' : ''}"><span>${label}</span><p>${value}</p></div>
+  `).join('')}</div><p class="portfolio-case-source">Approach summarized from supplied portfolio notes; views are portfolio-reported.</p></div>`;
+}
+
 function renderPortfolioDeck(filterKey = 'all') {
   const deckEl = document.getElementById('portfolio-deck');
   const accordionEl = document.getElementById('portfolio-accordion');
@@ -134,6 +147,7 @@ function renderPortfolioDeck(filterKey = 'all') {
               <h3 class="portfolio-brand-name">${item.brand}</h3>
               <p class="portfolio-category">${item.category} · ${item.tagline}</p>
               <p class="portfolio-description">${item.description}</p>
+              ${renderCaseStudy(item)}
               <div class="portfolio-services-list">
                 ${serviceListHtml}
               </div>
@@ -202,6 +216,7 @@ function renderPortfolioDeck(filterKey = 'all') {
                 <div class="acc-details">
                   <span class="portfolio-auth-badge" data-auth="${item.authenticityType}">${item.authenticity}</span>
                   <p class="acc-desc">${item.description}</p>
+                  ${renderCaseStudy(item)}
                   <div class="portfolio-services-list">${serviceListHtml}</div>
                 </div>
               </div>
