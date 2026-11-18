@@ -431,10 +431,43 @@ export function initAlveroUI() {
   const dashFills = CHAPTERS.map((_, i) => document.getElementById(`dash-fill-${i + 1}`));
   const slide2Img = document.getElementById('slide-2-img');
   const bgWatermark = document.getElementById('bg-watermark');
+  const chapterCounter = document.getElementById('chapter-counter');
+  const chapterCounterCurrent = document.getElementById('chapter-counter-current');
+  const chapterCounterLabel = document.getElementById('chapter-counter-label');
   const gridDots = Array.from(document.querySelectorAll('.grid-dot'));
   const navTriggers = Array.from(document.querySelectorAll('[data-chapter-index]'));
 
   let lastChapterIndex = -99;
+  let counterFrame = 0;
+  let displayedChapter = 1;
+
+  function transitionChapterCounter(index) {
+    if (!chapterCounter || !chapterCounterCurrent || !chapterCounterLabel || index < 0) return;
+    const target = index + 1;
+    const from = displayedChapter;
+    const startedAt = performance.now();
+    const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 4500;
+    cancelAnimationFrame(counterFrame);
+    chapterCounterLabel.textContent = CHAPTERS[index].navLabel;
+    chapterCounter.setAttribute('aria-label', `Chapter ${String(target).padStart(2, '0')} of ${CHAPTERS.length}: ${CHAPTERS[index].navLabel}`);
+    chapterCounter.classList.remove('is-transitioning');
+    void chapterCounter.offsetWidth;
+    chapterCounter.classList.add('is-transitioning');
+
+    const tick = (now) => {
+      const progress = Math.min((now - startedAt) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      displayedChapter = from + (target - from) * eased;
+      chapterCounterCurrent.textContent = String(Math.round(displayedChapter)).padStart(2, '0');
+      if (progress < 1) counterFrame = requestAnimationFrame(tick);
+      else {
+        displayedChapter = target;
+        chapterCounterCurrent.textContent = String(target).padStart(2, '0');
+        chapterCounter.classList.remove('is-transitioning');
+      }
+    };
+    counterFrame = requestAnimationFrame(tick);
+  }
 
   return function updateUI(currentScroll) {
     const activeIndex = getActiveChapterIndex(currentScroll, CHAPTERS);
@@ -448,6 +481,7 @@ export function initAlveroUI() {
 
     if (activeIndex !== lastChapterIndex) {
       lastChapterIndex = activeIndex;
+      transitionChapterCounter(activeIndex);
       slides.forEach((slideEl, idx) => {
         if (slideEl) {
           const isActive = idx === activeIndex;
