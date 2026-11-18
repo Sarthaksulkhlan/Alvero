@@ -372,6 +372,7 @@ function setupCreativeImageTrail() {
   const section = document.getElementById('slide-3');
   if (!section) return;
   const images = ['assets/portfolio-1.webp', 'assets/portfolio-2.webp', 'assets/portfolio-3.webp', 'assets/portfolio-4.webp'];
+  const activeCards = new Set();
   let imageIndex = 0;
   let lastX = -Infinity;
   let lastY = -Infinity;
@@ -396,7 +397,16 @@ function setupCreativeImageTrail() {
     image.alt = '';
     card.append(image);
     document.body.append(card);
-    window.setTimeout(() => card.remove(), 820);
+    activeCards.add(card);
+    if (activeCards.size > 8) {
+      const oldestCard = activeCards.values().next().value;
+      oldestCard.remove();
+      activeCards.delete(oldestCard);
+    }
+    window.setTimeout(() => {
+      activeCards.delete(card);
+      card.remove();
+    }, 820);
     imageIndex++;
   }, { passive: true });
 
