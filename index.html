@@ -991,25 +991,26 @@
     .creative-trail-card {
       position: fixed;
       z-index: 80;
-      width: 126px;
-      height: 82px;
-      padding: 4px;
+      display: flex;
+      min-width: 148px;
+      min-height: 64px;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 14px;
       overflow: hidden;
       pointer-events: none;
-      border: 1px solid rgba(247, 230, 207, 0.65);
-      background: rgba(14, 10, 12, 0.86);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(247, 230, 207, 0.42);
+      border-radius: 3px;
+      background: linear-gradient(138deg, rgba(25, 23, 29, 0.96), rgba(10, 17, 15, 0.94));
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34), inset 0 1px rgba(255,255,255,.07);
+      backdrop-filter: blur(10px);
       animation: creative-trail-drift 780ms cubic-bezier(.16,.72,.28,1) forwards;
       will-change: transform, opacity;
     }
 
-    .creative-trail-card img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: saturate(.82) contrast(1.06);
-    }
+    .creative-trail-kicker { color: rgba(236,192,138,.72); font: 500 7px/1 ui-monospace,Consolas,monospace; letter-spacing:.2em; }
+    .creative-trail-keyword { color: #fff8ee; font: 500 12px/1.1 'DM Sans',sans-serif; letter-spacing:.12em; white-space:nowrap; }
 
     @keyframes creative-trail-drift {
       from { opacity: .86; transform: translate(-50%, -50%) scale(.84) rotate(var(--trail-rotation)); }

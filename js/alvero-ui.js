@@ -371,9 +371,12 @@ function setupCreativeImageTrail() {
 
   const section = document.getElementById('slide-3');
   if (!section) return;
-  const images = ['assets/portfolio-1.webp', 'assets/portfolio-2.webp', 'assets/portfolio-3.webp', 'assets/portfolio-4.webp'];
+  const keywords = [
+    'SEO', 'GEO', 'REDDIT MARKETING', 'CONTENT STRATEGY', 'PAID SOCIAL',
+    'BRAND POSITIONING', 'SEARCH INTENT', 'PERFORMANCE', 'COMMUNITY GROWTH', 'CONVERSION'
+  ];
   const activeCards = new Set();
-  let imageIndex = 0;
+  let keywordIndex = 0;
   let lastX = -Infinity;
   let lastY = -Infinity;
 
@@ -390,12 +393,15 @@ function setupCreativeImageTrail() {
     card.setAttribute('aria-hidden', 'true');
     card.style.left = `${event.clientX}px`;
     card.style.top = `${event.clientY}px`;
-    card.style.setProperty('--trail-rotation', `${((imageIndex % 5) - 2) * 3}deg`);
-    card.style.setProperty('--trail-x', `${((imageIndex % 3) - 1) * 24}px`);
-    const image = document.createElement('img');
-    image.src = images[imageIndex % images.length];
-    image.alt = '';
-    card.append(image);
+    card.style.setProperty('--trail-rotation', `${((keywordIndex % 5) - 2) * 3}deg`);
+    card.style.setProperty('--trail-x', `${((keywordIndex % 3) - 1) * 24}px`);
+    const kicker = document.createElement('span');
+    kicker.className = 'creative-trail-kicker';
+    kicker.textContent = 'ALVERO / SIGNAL';
+    const keyword = document.createElement('span');
+    keyword.className = 'creative-trail-keyword';
+    keyword.textContent = keywords[keywordIndex % keywords.length];
+    card.append(kicker, keyword);
     document.body.append(card);
     activeCards.add(card);
     if (activeCards.size > 8) {
@@ -407,7 +413,7 @@ function setupCreativeImageTrail() {
       activeCards.delete(card);
       card.remove();
     }, 820);
-    imageIndex++;
+    keywordIndex++;
   }, { passive: true });
 
   section.addEventListener('pointerleave', () => {
