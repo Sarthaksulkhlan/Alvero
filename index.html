@@ -1822,7 +1822,18 @@
         padding: 8px 11px;
       }
     }
-  </style>
+  .brand { position: relative; display: block; width: 100%; height: 62.5%; }
+.brand-logo-frame .brand-logo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; filter: url(#logo-transparency); }
+.brand-liquid { position: absolute; inset: 0; width: 100%; height: 100%; display: none; mix-blend-mode: screen; pointer-events: none; }
+.brand.is-animating .brand-liquid { display: block; }
+.brand.is-animating .brand-logo-frame .brand-logo { visibility: hidden; }
+.brand:focus-visible { outline: 1px solid #eac6a0; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+    .brand.is-animating .brand-liquid { display: none; }
+    .brand.is-animating .brand-logo-frame .brand-logo { visibility: visible; }
+}
+
+</style>
   <script type="importmap">
     {
       "imports": {
@@ -1889,10 +1900,38 @@
     <header class="main-header">
       <a href="#slide-1" class="brand-lockup" data-chapter-index="0" aria-label="Alvero Marketing — Back to start">
         <div class="brand-logo-frame">
-          <img
-            src="/public/assets/aistudio/758691207_18074254604405354_8782770826009493624_n_0590d8de.jpg"
-            alt="ALVERO The Marketing Agency Logo"
-          >
+  <span class="brand">
+    <img class="brand-logo" src="assets/alvero-logo.jpg" width="968" height="968" alt="ALVERO — The Marketing Agency" fetchpriority="high">
+    <svg class="brand-liquid" viewBox="0 0 968 605" aria-hidden="true" focusable="false">
+      <defs>
+        <!-- The supplied JPEG has a dark matte. Remove only near-black pixels at display time. -->
+        <filter id="logo-transparency" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.333 0.333 0.333 0 0"/>
+          <feComponentTransfer><feFuncA type="linear" slope="10" intercept="-0.55"/></feComponentTransfer>
+        </filter>
+        <filter id="logo-refraction" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.333 0.333 0.333 0 0"/>
+          <feComponentTransfer result="ink"><feFuncA type="linear" slope="10" intercept="-0.55"/></feComponentTransfer>
+          <feTurbulence type="fractalNoise" baseFrequency="0.008 0.018" numOctaves="1" seed="12" result="liquid"/>
+          <feDisplacementMap in="ink" in2="liquid" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <clipPath id="logo-reveal"><path d="M0 0H968V605H0Z"/></clipPath>
+        <linearGradient id="logo-shimmer">
+          <stop stop-color="#eac6a0" stop-opacity="0"/>
+          <stop offset=".4" stop-color="#eac6a0" stop-opacity=".12"/>
+          <stop offset=".6" stop-color="#e8a2b9" stop-opacity=".16"/>
+          <stop offset="1" stop-color="#e8a2b9" stop-opacity="0"/>
+        </linearGradient>
+        <mask id="logo-ink" mask-type="luminance">
+          <image href="assets/alvero-logo.jpg" y="-145.2" width="968" height="968"/>
+        </mask>
+      </defs>
+      <g clip-path="url(#logo-reveal)">
+        <image href="assets/alvero-logo.jpg" y="-145.2" width="968" height="968" filter="url(#logo-refraction)"/>
+        <g mask="url(#logo-ink)"><rect class="logo-sheen" x="-300" width="300" height="605" fill="url(#logo-shimmer)"/></g>
+      </g>
+    </svg>
+  </span>
         </div>
         <div class="brand-word-stack">
           <span class="brand-title">ALVERO</span>
