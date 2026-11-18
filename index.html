@@ -9,7 +9,7 @@
   <meta property="og:description" content="Building brands that people remember. Social Media • Branding • Performance. Turning ideas into impact.">
   <title>ALVERO MARKETING — Creative Growth Agency</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Italiana&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap');
 
     :root {
       --bg-deep: #040406;
@@ -45,7 +45,7 @@
       width: 100%;
       min-height: 920vh;
       background-color: var(--bg-deep);
-      font-family: 'Outfit', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       color: var(--text-primary);
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
@@ -77,7 +77,8 @@
       pointer-events: none;
       user-select: none;
       transform: translate3d(0, -50%, 0);
-      font-family: 'Italiana', serif;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
       font-size: clamp(140px, 19vw, 310px);
       letter-spacing: 0.22em;
       line-height: 1;
@@ -531,6 +532,7 @@
       align-items: center;
       gap: 12px;
       margin-bottom: 14px;
+      font-family: 'DM Mono', monospace;
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 2.8px;
@@ -545,14 +547,27 @@
     }
 
     .slide-title {
-      font-family: 'Italiana', serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: clamp(54px, 6.8vw, 108px);
-      line-height: 0.96;
-      font-weight: 400;
-      letter-spacing: 1.5px;
+      line-height: 0.98;
+      font-weight: 500;
+      letter-spacing: -0.065em;
       margin-bottom: 18px;
       color: var(--text-primary);
       text-shadow: 0 6px 32px rgba(4, 4, 6, 0.92), 0 1px 10px rgba(4, 4, 6, 0.95);
+    }
+
+    .slide-title em {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 500;
+      font-style: italic;
+      letter-spacing: -0.055em;
+      color: var(--gold);
+      background: var(--brand-gradient);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: none;
     }
 
     .slide-title--compact {
@@ -577,7 +592,15 @@
       filter: blur(0);
     }
 
+    .slide-title .char em {
+      display: inline;
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+
     .slide-desc {
+      font-family: 'DM Sans', sans-serif;
       font-size: 15px;
       line-height: 1.65;
       font-weight: 300;
@@ -623,6 +646,19 @@
       margin-bottom: 18px;
     }
 
+    #slide-1 .slide-title {
+      max-width: 760px;
+      color: #fffaf4;
+      text-shadow: 0 3px 24px rgba(4, 4, 6, 0.74);
+    }
+
+    #slide-1 .slide-title em {
+      background: linear-gradient(110deg, #ffe5bd 0%, #f2bc72 44%, #e58b80 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
     .hero-emblem-img {
       width: 56px;
       height: 56px;
@@ -647,6 +683,7 @@
     }
 
     .hero-emblem-kicker {
+      font-family: 'DM Mono', monospace;
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 2.2px;
@@ -662,6 +699,7 @@
     }
 
     .hero-disciplines {
+      font-family: 'DM Mono', monospace;
       display: inline-block;
       font-size: 11px;
       letter-spacing: 2.6px;
@@ -701,6 +739,7 @@
       background: var(--brand-gradient);
       color: #08060a;
       font-size: 11px;
+      font-family: 'DM Mono', monospace;
       font-weight: 600;
       letter-spacing: 1.8px;
       text-transform: uppercase;
@@ -724,6 +763,7 @@
       background: var(--bg-surface);
       color: var(--champagne);
       font-size: 11px;
+      font-family: 'DM Mono', monospace;
       font-weight: 500;
       letter-spacing: 1.6px;
       text-transform: uppercase;
@@ -824,6 +864,18 @@
     /* --- SLIDE 3: EXPANDED SERVICES --- */
     #slide-3 {
       bottom: 6%;
+      isolation: isolate;
+    }
+
+    #slide-3::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -34px -42px -26px;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 18% 18%, rgba(214, 82, 115, 0.17), transparent 42%),
+        radial-gradient(ellipse at 82% 72%, rgba(216, 159, 101, 0.12), transparent 48%);
     }
 
     .services-header-row {
@@ -836,6 +888,7 @@
     }
 
     .services-subcopy {
+      font-family: 'DM Sans', sans-serif;
       max-width: 420px;
       font-size: 14px;
       line-height: 1.55;
@@ -845,32 +898,37 @@
 
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 20px;
+      row-gap: 4px;
+      align-items: stretch;
     }
 
     .service-card {
-      padding: 16px 16px 18px;
-      background: var(--bg-surface);
-      border: 1px solid var(--hairline-soft);
-      border-radius: 14px;
+      position: relative;
+      grid-column: span 3;
+      padding: 17px 4px 20px;
+      background: transparent;
+      border: 0;
+      border-top: 1px solid rgba(247, 230, 207, 0.3);
+      border-radius: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       text-decoration: none;
-      transition: transform 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+      min-height: 176px;
+      transition: border-color 0.28s ease, transform 0.35s ease;
     }
 
     .service-card--cta {
-      border-color: rgba(236, 192, 138, 0.36);
-      background: linear-gradient(155deg, rgba(22, 17, 27, 0.94), rgba(11, 10, 15, 0.94));
+      border-top-color: rgba(236, 192, 138, 0.52);
+      background: transparent;
     }
 
     .service-card:hover,
     .service-card:focus-visible {
-      transform: translateY(-4px);
-      border-color: rgba(236, 192, 138, 0.55);
-      background: rgba(18, 15, 24, 0.96);
+      border-top-color: var(--champagne);
+      transform: translateY(-3px);
       outline: none;
     }
 
@@ -882,36 +940,75 @@
     }
 
     .service-icon-ring {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid rgba(236, 192, 138, 0.55);
-      background: radial-gradient(circle at 30% 30%, rgba(246, 194, 134, 0.16), rgba(202, 63, 121, 0.12));
-      color: var(--champagne);
+      width: auto;
+      height: auto;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--gold);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+      transition: color 0.3s ease;
+    }
+
+    .service-card:nth-child(4n + 1) { --service-accent: #e7b16f; }
+    .service-card:nth-child(4n + 2) { --service-accent: #df8190; }
+    .service-card:nth-child(4n + 3) { --service-accent: #d8c4a8; }
+    .service-card:nth-child(4n) { --service-accent: #c77a65; }
+    .service-card .service-icon-ring,
+    .service-card .service-tag { color: var(--service-accent, var(--gold)); }
+
+    .creative-trail-card {
+      position: fixed;
+      z-index: 80;
+      width: 126px;
+      height: 82px;
+      padding: 4px;
+      overflow: hidden;
+      pointer-events: none;
+      border: 1px solid rgba(247, 230, 207, 0.65);
+      background: rgba(14, 10, 12, 0.86);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+      animation: creative-trail-drift 780ms cubic-bezier(.16,.72,.28,1) forwards;
+      will-change: transform, opacity;
+    }
+
+    .creative-trail-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(.82) contrast(1.06);
+    }
+
+    @keyframes creative-trail-drift {
+      from { opacity: .86; transform: translate(-50%, -50%) scale(.84) rotate(var(--trail-rotation)); }
+      to { opacity: 0; transform: translate(calc(-50% + var(--trail-x)), calc(-50% + 22px)) scale(1.08) rotate(var(--trail-rotation)); }
+    }
+
+    @media (hover: none), (prefers-reduced-motion: reduce) {
+      .creative-trail-card { display: none !important; }
     }
 
     .service-icon-ring svg {
-      width: 18px;
-      height: 18px;
+      width: 15px;
+      height: 15px;
     }
 
     .service-card:hover .service-icon-ring {
-      transform: scale(1.08);
-      border-color: var(--coral);
-      color: #ffffff;
+      color: var(--rose);
     }
 
     .service-num {
-      font-family: 'Italiana', serif;
-      font-size: 20px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1px;
       color: rgba(236, 192, 138, 0.55);
     }
 
     .service-tag {
+      font-family: 'DM Mono', monospace;
       font-size: 9px;
       letter-spacing: 1.8px;
       text-transform: uppercase;
@@ -920,15 +1017,16 @@
     }
 
     .service-title {
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: -0.035em;
       color: var(--text-primary);
       line-height: 1.25;
     }
 
     .service-summary {
-      font-size: 12.5px;
-      line-height: 1.5;
+      font-size: 13px;
+      line-height: 1.58;
       color: var(--text-secondary);
       font-weight: 300;
     }
@@ -1249,7 +1347,9 @@
     }
 
     .impact-stat-value {
-      font-family: 'Italiana', serif;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      letter-spacing: -0.055em;
       font-size: clamp(34px, 3.8vw, 52px);
       line-height: 1.05;
       color: var(--champagne);
@@ -1389,7 +1489,7 @@
     }
 
     .studio-quote {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Playfair Display', Georgia, serif;
       font-style: italic;
       font-size: clamp(20px, 2vw, 26px);
       line-height: 1.35;
@@ -1596,12 +1696,15 @@
       }
 
       .services-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 18px;
+        row-gap: 4px;
       }
 
       .service-card {
-        padding: 14px;
+        grid-column: span 1;
+        padding: 14px 4px 18px;
+        min-height: 0;
       }
 
       .work-filters {
@@ -1996,26 +2099,8 @@
         <span>01 / Marketing Agency</span>
       </div>
 
-      <div class="hero-emblem-bar slide-panel">
-        <div class="hero-emblem-img">
-          <img
-            src="/public/assets/aistudio/758691207_18074254604405354_8782770826009493624_n_0590d8de.jpg"
-            alt="Official Alvero Marketing Logo"
-          >
-        </div>
-        <div class="hero-emblem-meta">
-          <span class="hero-emblem-kicker">ALVERO MARKETING</span>
-          <span class="hero-emblem-tagline">Building brands that people remember.</span>
-        </div>
-      </div>
-
-      <h1 class="slide-title">Brands <br>in Motion</h1>
+      <h1 class="slide-title">We build brands<br><em>that move people.</em></h1>
       <span class="hero-disciplines slide-panel">Social Media • Branding • Performance</span>
-
-      <div class="hero-columns slide-panel">
-        <p class="slide-desc">Turning ideas into impact. We are a team of strategists, creators, and marketers who treat every brand like our own.</p>
-        <p class="slide-desc">ALVERO pairs sharp creative instinct with clear numbers so ambitious businesses earn attention, trust, and measurable growth.</p>
-      </div>
 
       <div class="hero-actions slide-panel">
         <a href="#slide-4" class="btn-primary-gradient" data-chapter-index="3">Explore Our Work</a>
@@ -2029,7 +2114,7 @@
         <span class="chapter-eyebrow-line"></span>
         <span>02 / What We Do &amp; Approach</span>
       </div>
-      <h2 class="slide-title slide-title--compact">Strategy <br>with Intent</h2>
+      <h2 class="slide-title slide-title--compact">Strategy <br>with <em>Intent</em></h2>
 
       <div class="strategy-grid slide-panel">
         <div class="strategy-card">
@@ -2058,9 +2143,9 @@
             <span class="chapter-eyebrow-line"></span>
             <span>03 / Our Capabilities</span>
           </div>
-          <h2 class="slide-title slide-title--compact">Creative Signal</h2>
+          <h2 class="slide-title slide-title--compact">Creative <em>Signal</em></h2>
         </div>
-        <p class="services-subcopy slide-panel">Seven specialized capabilities designed around modern brand discovery — from organic reels and creator culture to Meta &amp; Google performance acquisition.</p>
+        <p class="services-subcopy slide-panel">One connected creative system—from brand strategy and creator storytelling to measurable growth.</p>
       </div>
       <div class="services-grid slide-panel" id="services-grid"></div>
     </section>
@@ -2073,7 +2158,7 @@
             <span class="chapter-eyebrow-line"></span>
             <span>04 / Client &amp; Reel Portfolio</span>
           </div>
-          <h2 class="slide-title slide-title--compact">THE BRANDS WE HELP MOVE FORWARD</h2>
+          <h2 class="slide-title slide-title--compact">The brands we help <em>move forward</em></h2>
         </div>
 
         <div class="work-filters slide-panel" role="tablist" aria-label="Filter portfolio work">
@@ -2095,7 +2180,7 @@
         <span class="chapter-eyebrow-line"></span>
         <span>05 / Why Choose Alvero</span>
       </div>
-      <h2 class="slide-title slide-title--compact">Measured <br>Growth</h2>
+      <h2 class="slide-title slide-title--compact">Measured <br><em>Growth</em></h2>
 
       <div class="impact-layout slide-panel">
         <div class="impact-stats-grid" id="impact-stats"></div>
@@ -2125,7 +2210,7 @@
         <span class="chapter-eyebrow-line"></span>
         <span>06 / Leadership &amp; Collaboration</span>
       </div>
-      <h2 class="slide-title slide-title--compact">Turn Ideas <br>Into Impact</h2>
+      <h2 class="slide-title slide-title--compact">Turn ideas <br>into <em>impact</em></h2>
 
       <div class="studio-grid slide-panel">
         <div class="founder-portrait-frame">
