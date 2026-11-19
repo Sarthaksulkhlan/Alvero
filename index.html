@@ -23,6 +23,7 @@
   <meta name="twitter:description" content="Building brands that people remember. Social Media • Branding • Performance.">
   <meta name="twitter:image" content="https://alvero.in/assets/alvero-social-card.png">
   <title>ALVERO MARKETING — Creative Growth Agency</title>
+  <script>if (new URLSearchParams(location.search).get('laptop-preview') === '1') document.documentElement.classList.add('is-laptop-preview');</script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -76,6 +77,9 @@
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
+
+    body::before { content:""; position:fixed; z-index:6; inset:0; pointer-events:none; opacity:0; background:radial-gradient(ellipse at 50% 64%,rgba(13,43,93,.62),rgba(5,12,25,.86) 56%,rgba(4,4,6,.96) 100%),linear-gradient(135deg,#050b17,#040406 72%); transition:opacity .55s ease; }
+    body[data-active-chapter="studio"]::before { opacity:1; }
 
     ::-webkit-scrollbar { display: none; width: 0; }
 
@@ -1550,7 +1554,8 @@
       gap: 14px;
     }
 
-    #slide-6 { top:112px; bottom:7%; max-height:none; overflow-y:auto; scrollbar-width:thin; scrollbar-color:rgba(236,192,138,.3) transparent; }
+    #slide-6 { top:112px; left:clamp(24px,4vw,56px); right:clamp(24px,4vw,56px); bottom:7%; max-width:none; max-height:none; overflow-y:auto; scrollbar-width:none; }
+    #slide-6::-webkit-scrollbar { display:none; width:0; }
     .studio-ending { margin-top:14px; }
     .newsletter-signup { display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,.95fr); align-items:center; gap:22px; padding:18px 20px; border:1px solid rgba(236,192,138,.2); border-radius:12px; background:linear-gradient(110deg,rgba(247,230,207,.055),rgba(255,255,255,.018)); }
     .newsletter-kicker { margin:0 0 5px; color:var(--gold); font:500 9px/1.2 'DM Mono',monospace; letter-spacing:.16em; text-transform:uppercase; }
@@ -1573,6 +1578,35 @@
     .license-dialog p { margin:0 0 12px; color:var(--text-secondary); font-size:13px; line-height:1.65; }
     .license-dialog .license-copyright { margin:18px 0; padding-top:14px; border-top:1px solid var(--hairline-soft); color:var(--text-muted); font-size:11px; }
     .license-dialog-close { padding:9px 14px; border:1px solid rgba(236,192,138,.34); border-radius:6px; background:rgba(236,192,138,.1); color:var(--champagne); font:500 11px 'DM Sans',sans-serif; cursor:pointer; }
+    .laptop-showcase { position:relative; width:100%; height:calc(100dvh - 112px - 7vh); min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; margin:0 0 28px; padding:0; color:#f5f7ff; background:radial-gradient(ellipse at 50% 54%,rgba(24,70,153,.22),rgba(8,20,43,.1) 44%,transparent 78%); }
+    .laptop-showcase-header { width:min(100%,calc((100dvh - 340px)*1.5988)); display:flex; align-items:flex-end; justify-content:space-between; gap:18px; flex:none; }
+    .laptop-showcase-eyebrow { margin:0 0 7px; color:#9cbcff; font:500 9px 'DM Mono',monospace; letter-spacing:.18em; text-transform:uppercase; }
+    .laptop-showcase-title { color:#f1f4fb; font:400 clamp(24px,3.2vw,38px)/1.05 'DM Sans',sans-serif; letter-spacing:-.05em; }
+    .laptop-showcase-copy { max-width:430px; margin:10px 0 0; color:rgba(214,222,239,.66); font-size:12px; line-height:1.6; }
+    .laptop-tour-toggle { flex:none; padding:8px 12px; border:1px solid rgba(144,178,255,.3); border-radius:999px; background:rgba(15,30,60,.56); color:rgba(230,237,251,.9); font:500 9px 'DM Mono',monospace; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; transition:background .2s ease,border-color .2s ease,color .2s ease; }
+    .laptop-tour-toggle:hover,.laptop-tour-toggle:focus-visible { border-color:rgba(144,178,255,.7); background:rgba(43,78,137,.46); color:#fff; outline:none; }
+    .laptop-stage { position:relative; width:100%; min-height:0; flex:1 1 auto; display:flex; align-items:center; justify-content:center; margin:0 auto; overflow:visible; isolation:isolate; border:0; background:radial-gradient(ellipse at 50% 54%,rgba(17,58,130,.25),rgba(6,15,32,.12) 48%,transparent 78%); }
+    .laptop-composition { position:relative; z-index:1; width:min(100%,calc((100dvh - 340px)*1.5988)); aspect-ratio:1586 / 992; flex:none; }
+    .laptop-composition::after { content:""; position:absolute; z-index:-1; left:13%; right:13%; bottom:2%; height:9%; border-radius:50%; background:rgba(0,0,0,.5); filter:blur(24px); pointer-events:none; }
+    .laptop-photo { position:absolute; z-index:1; inset:0; width:100%; height:100%; object-fit:contain; display:block; filter:drop-shadow(0 16px 18px rgba(0,0,0,.34)); }
+    .laptop-screen-glass { position:absolute; z-index:2; left:20.55%; top:7.4%; width:59.1%; height:61.25%; overflow:hidden; border-radius:clamp(3px,.45vw,7px); background:#050507; box-shadow:inset 0 0 0 1px rgba(255,255,255,.035); }
+    .mac-browser { position:absolute; inset:0; display:flex; flex-direction:column; overflow:hidden; background:#080809; color:#f1f0ef; font-family:-apple-system,BlinkMacSystemFont,'DM Sans',sans-serif; }
+    .mac-menu-bar { height:clamp(28px,2vw,32px); flex:none; display:flex; align-items:center; gap:clamp(4px,.45vw,7px); padding:0 clamp(7px,.6vw,9px); background:linear-gradient(#28282a,#171719); color:#ededed; font-size:clamp(8px,.68vw,10px); white-space:nowrap; }
+    .mac-apple { width:clamp(7px,.78vw,10px); height:clamp(8px,.9vw,12px); flex:none; }
+    .mac-menu-item { color:rgba(255,255,255,.9); }
+    .mac-menu-spacer { flex:1; }
+    .mac-system-icons { opacity:.86; letter-spacing:.15em; }
+    .mac-safari-toolbar { height:clamp(32px,2.4vw,38px); flex:none; display:grid; grid-template-columns:auto minmax(35px,1fr) auto; align-items:center; gap:clamp(7px,.65vw,9px); padding:0 clamp(9px,.8vw,11px); border-bottom:1px solid rgba(255,255,255,.1); background:linear-gradient(#232326,#171719); color:#dedde0; font-size:clamp(10px,.76vw,12px); }
+    .safari-nav-controls { display:flex; gap:clamp(3px,.42vw,6px); font-size:1.1em; opacity:.88; }
+    .safari-address { height:70%; min-width:0; display:flex; align-items:center; justify-content:center; gap:5px; border:1px solid rgba(255,255,255,.08); border-radius:5px; background:#111113; color:#bcbcc0; white-space:nowrap; overflow:hidden; }
+    .safari-address-lock { color:#a8bfa8; }
+    .safari-tabs { display:flex; gap:6px; opacity:.76; white-space:nowrap; }
+    .laptop-browser-page { position:relative; flex:1; min-height:0; overflow:hidden; background:#040406; }
+    .laptop-screen-glass iframe { position:absolute; top:0; left:0; display:block; width:1440px; height:900px; border:0; background:#040406; transform-origin:top left; scrollbar-width:none; }
+    .laptop-screen-glass::after { content:""; position:absolute; z-index:3; inset:0; pointer-events:none; background:linear-gradient(128deg,rgba(255,255,255,.075),transparent 18% 79%,rgba(255,255,255,.025)); }
+    .laptop-showcase-caption { width:min(100%,calc((100dvh - 340px)*1.5988)); display:flex; justify-content:space-between; gap:14px; margin:0; color:rgba(185,201,232,.54); font:500 8px 'DM Mono',monospace; letter-spacing:.1em; text-transform:uppercase; }
+    html.is-laptop-preview #laptop-showcase { display:none !important; }
+    .laptop-showcase.is-playing .laptop-screen-glass iframe { pointer-events:none; }
 
     .studio-logo-strip {
       display: inline-flex;
@@ -2105,6 +2139,7 @@
     @media (max-width: 900px) { .newsletter-signup { grid-template-columns:1fr; gap:14px; padding:16px; }.newsletter-form { width:100%; } }
     @media (max-width: 430px) { .newsletter-form { flex-direction:column; }.newsletter-submit { width:100%; }.studio-legal-footer { align-items:center; flex-direction:row; justify-content:center; }.license-trigger { max-width:100%; font-size:8px; } }
     @media (max-width: 375px) { .portfolio-case-grid { grid-template-columns:1fr; } }
+    @media (max-width: 900px) { #slide-6 { top:78px; bottom:68px; left:14px; right:14px; }.laptop-showcase { height:calc(100dvh - 146px); gap:8px; margin-bottom:22px; }.laptop-showcase-header { width:100%; align-items:flex-start; flex-direction:column; gap:10px; }.laptop-showcase-copy { max-width:unset; margin-top:6px; }.laptop-composition { width:min(100%,calc((100dvh - 280px)*1.5988)); }.laptop-showcase-caption { width:min(100%,calc((100dvh - 280px)*1.5988)); }.laptop-tour-toggle { position:absolute; top:0; right:0; }.mac-menu-bar { gap:4px; padding:0 5px; }.mac-safari-toolbar { padding:0 5px; }.safari-tabs { display:none; } }
     @media (prefers-reduced-motion: reduce) { .experience-portal.is-ready [data-flow-rise] { animation:none; } }
     @media (prefers-reduced-motion: reduce) { .chapter-counter.is-transitioning .chapter-counter-rule { animation-duration:.01ms; } .flow-links a, .flow-links a::after, .flow-talk, .flow-talk i, .impact-digit-reel { transition-duration:.01ms; } .flow-spark { animation:none; } }
 </style>
@@ -2380,6 +2415,37 @@
 
     <!-- CHAPTER 06: FOUNDER & COLLABORATION CTA -->
     <section class="slide" id="slide-6" aria-label="Founder and contact" aria-hidden="true">
+      <section class="laptop-showcase" id="laptop-showcase" aria-labelledby="laptop-showcase-title">
+        <div class="laptop-showcase-header">
+          <div>
+            <p class="laptop-showcase-eyebrow">A live look inside Alvero</p>
+            <h3 class="laptop-showcase-title" id="laptop-showcase-title">The work, in its natural habitat.</h3>
+            <p class="laptop-showcase-copy">A quiet, continuous tour through the real Alvero website, rendered live inside a stationary laptop display.</p>
+          </div>
+          <button class="laptop-tour-toggle" type="button" data-laptop-tour-toggle aria-pressed="true">Pause tour</button>
+        </div>
+        <div class="laptop-stage" aria-label="A stationary MacBook showing Alvero in a Safari-style browser">
+          <div class="laptop-composition">
+            <img class="laptop-photo" src="/assets/alvero-macbook-cutout.png" alt="" aria-hidden="true" fetchpriority="low">
+            <div class="laptop-screen-glass">
+              <div class="mac-browser">
+              <div class="mac-menu-bar" aria-hidden="true">
+                <svg class="mac-apple" viewBox="0 0 16 18" focusable="false"><path fill="currentColor" d="M12.8 9.5c0-2 1.7-3 1.8-3.1-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8C3.5 4.8 2 5.7 1.2 7.2c-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.7 2.5 2.9 2.4 1.1 0 1.6-.7 3-.7 1.4 0 1.8.7 3 .7 1.2 0 2-1.2 2.8-2.4a10 10 0 0 0 1.3-2.8 3.3 3.3 0 0 1-2.6-4.7zM10.6 3.3A3.6 3.6 0 0 0 11.4.6a3.7 3.7 0 0 0-2.4 1.2 3.4 3.4 0 0 0-.8 2.6 3.1 3.1 0 0 0 2.4-1.1z" transform="translate(0 -1) scale(.86)"/></svg><span class="mac-menu-item">Safari</span><span class="mac-menu-item">File</span><span class="mac-menu-item">Edit</span><span class="mac-menu-item">View</span><span class="mac-menu-item">History</span><span class="mac-menu-item">Bookmarks</span><span class="mac-menu-item">Window</span><span class="mac-menu-item">Help</span><span class="mac-menu-spacer"></span><span class="mac-system-icons">◖ ▪ ◌ ◉</span><span>Mon 9:41 AM</span>
+              </div>
+              <div class="mac-safari-toolbar" aria-hidden="true">
+                <div class="safari-nav-controls"><span>‹</span><span>›</span></div>
+                <div class="safari-address"><span class="safari-address-lock">⌑</span><span>alvero.in</span><span>↻</span></div>
+                <div class="safari-tabs"><span>Alvero Marketing</span><span>＋</span></div>
+              </div>
+              <div class="laptop-browser-page">
+                <iframe id="alvero-site-tour" src="/?laptop-preview=1" title="Live Alvero website scrolling in a Safari-style browser on a MacBook" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="laptop-showcase-caption"><span>Alvero · Live website</span><span data-laptop-tour-status aria-live="polite">Auto tour playing</span></div>
+      </section>
       <div class="chapter-eyebrow">
         <span class="chapter-eyebrow-line"></span>
         <span>06 / Leadership &amp; Collaboration</span>
@@ -2390,11 +2456,11 @@
         <div class="founder-portrait-frame">
           <img
             src="/public/assets/aistudio/1788444721481_8f5449bf.png"
-            alt="Anuj Shaurya Sharma — Co-Founder of Alvero Marketing"
+            alt="Anuj Shaurya Sharma — Founder of Alvero Marketing"
           >
           <div class="founder-nameplate">
             <div class="founder-name">Anuj Shaurya Sharma</div>
-            <div class="founder-role">Co-Founder · Alvero Marketing</div>
+            <div class="founder-role">Founder · Alvero Marketing</div>
           </div>
         </div>
 
@@ -2443,6 +2509,8 @@
           <button class="license-trigger" type="button" data-open-license>© Alvero Marketing 2026 · License &amp; credits ↗</button>
         </footer>
       </div>
+
+
     </section>
 
     <!-- Mobile Bottom Chapter Rail -->
@@ -2480,6 +2548,7 @@
     });
   </script>
 <script src="assets/logo-reveal.js" defer></script>
+  <script type="module" src="/js/laptop-showcase.js"></script>
   <section class="experience-portal" id="experience-portal" hidden aria-hidden="true" aria-label="Alvero Flow Wave experience">
     <canvas id="scene" class="flow-wave-canvas"></canvas>
     <div class="flow-tangle" aria-hidden="true">

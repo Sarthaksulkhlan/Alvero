@@ -606,6 +606,7 @@ export function initAlveroUI() {
           slideEl.setAttribute('aria-hidden', isActive ? 'false' : 'true');
         }
       });
+      if (activeIndex === 5 && slides[5]) slides[5].scrollTop = 0;
 
       if (slide2Img) {
         slide2Img.classList.toggle('active', activeIndex === 1);
